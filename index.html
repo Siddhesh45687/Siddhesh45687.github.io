@@ -6,15 +6,21 @@
   <title>Siddhesh Mange — Data Science, ML &amp; AI Engineer Portfolio</title>
   <meta name="description" content="Interactive portfolio of Siddhesh Mange — Final-year B.Sc. Data Science & AI student (CGPA 9.36/10) building production machine learning systems, LangGraph RAG agents, FastAPI microservices, and live Streamlit applications.">
   <meta property="og:title" content="Siddhesh Mange — Data Science & AI Portfolio">
-  <meta property="og:description" content="Explore live ML apps, LangGraph RAG agents, AeroPredict AI (150K flights), EV Battery Failure Predictor, and GitHub repositories.">
+  <meta property="og:description" content="Explore live ML apps, interactive ML playground, LangGraph RAG agents, AeroPredict AI (150K flights), EV Battery Failure Predictor, and GitHub repositories.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310f0a0'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307090d'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='24' font-weight='800' fill='%2310f0a0'%3ESM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310f0a0'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305070b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='24' font-weight='800' fill='%2310f0a0'%3ESM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Ambient Studio Aurora Backdrop -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb one"></div>
+    <div class="aurora-orb two"></div>
+    <div class="aurora-orb three"></div>
+  </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- HEADER -->
@@ -28,10 +34,10 @@
       <nav aria-label="Primary navigation">
         <ul class="nav-links" id="navLinks">
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#playground">Playground</a></li>
           <li><a href="#resume-lab">Resume Lab</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#github">GitHub</a></li>
-          <li><a href="#background">Education</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -66,6 +72,7 @@
       </div>
       <ul class="mobile-nav-list">
         <li><a href="#projects">Flagship Projects</a></li>
+        <li><a href="#playground">Interactive ML Playground</a></li>
         <li><a href="#resume-lab">Resume Lab (+3 GitHub)</a></li>
         <li><a href="#highlights">More Selected Work</a></li>
         <li><a href="#skills">Skills &amp; ML Pipeline</a></li>
@@ -82,14 +89,20 @@
   </div>
 
   <main id="top">
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero">
       <canvas class="hero-canvas" id="neuralCanvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
           <div class="status-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            Open to Data Science, Analytics &amp; AI/ML Opportunities
+            Open to Data Science, Analytics &amp; AI/ML Roles
+          </div>
+
+          <div class="role-rotator" aria-live="polite">
+            <span style="color:var(--accent);">&gt;</span>
+            <span id="roleText">Data Science &amp; AI Engineer</span>
+            <span class="caret" aria-hidden="true"></span>
           </div>
 
           <h1 class="hero-title">
@@ -97,7 +110,7 @@
           </h1>
 
           <p class="hero-subtitle">
-            Hi, I'm <strong>Siddhesh Mange</strong> — a final-year B.Sc. Data Science &amp; AI student (<strong>9.36 / 10 CGPA</strong>) in Mumbai. I turn raw datasets into calibrated models, agentic <strong>LangGraph RAG</strong> assistants, <strong>FastAPI</strong> microservices, and deployed <strong>Streamlit</strong> dashboards.
+            I'm <strong>Siddhesh Mange</strong> — a final-year B.Sc. Data Science &amp; AI student (<strong>9.36 / 10 CGPA</strong>) in Mumbai. I transform complex datasets into calibrated models, agentic <strong>LangGraph RAG</strong> assistants, <strong>FastAPI</strong> microservices, and deployed <strong>Streamlit</strong> apps.
           </p>
 
           <div class="hero-ctas">
@@ -105,13 +118,14 @@
               Explore Projects
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
-            <button class="btn" type="button" id="heroLiveBtn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-              Try Live Apps (3)
-            </button>
-            <a class="btn btn-ghost" href="resume-enhanced.html" target="_blank" rel="noopener noreferrer">
-              View Updated CV
+            <a class="btn" href="#playground">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+              Try ML Playground
             </a>
+            <button class="btn btn-ghost" type="button" id="heroLiveBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              Live Apps (4)
+            </button>
           </div>
 
           <div class="hero-socials">
@@ -134,96 +148,171 @@
           </div>
         </div>
 
-        <!-- RIGHT PROFILE / LIVE LAUNCH CARD -->
-        <aside class="hero-card reveal visible" aria-label="Profile snapshot and live demos">
+        <!-- INTERACTIVE 3-TAB HERO COMMAND CARD -->
+        <aside class="hero-card spotlight tilt-card reveal visible" aria-label="Interactive profile command card">
           <div class="hero-card-top">
-            <div class="avatar-wrap">
-              <img src="assets/avatar.jpg" alt="Portrait of Siddhesh Mange" width="72" height="72">
-              <span class="avatar-status" title="Active on GitHub"></span>
-            </div>
-            <div>
-              <div class="hero-card-name">Siddhesh Mange</div>
-              <div class="hero-card-role">Data Science &amp; AI Engineer</div>
-              <div class="hero-card-loc">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Mumbai / Thane, India &bull; 2024–2027
+            <div class="hero-card-id">
+              <div class="avatar-wrap">
+                <img src="assets/avatar.jpg" alt="Portrait of Siddhesh Mange" width="66" height="66">
+                <span class="avatar-status" title="Online on GitHub"></span>
+              </div>
+              <div>
+                <div class="hero-card-name">Siddhesh Mange</div>
+                <div class="hero-card-role">Data Science &amp; AI Engineer</div>
+                <div class="hero-card-loc">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Mumbai / Thane, India &bull; 2024–2027
+                </div>
               </div>
             </div>
+            <span class="badge badge-mint">v2.0</span>
           </div>
 
-          <div class="hero-mini-grid">
-            <div class="mini-stat">
-              <div class="mini-stat-label">Academic CGPA</div>
-              <div class="mini-stat-val">9.36 <span>/ 10</span></div>
-            </div>
-            <div class="mini-stat">
-              <div class="mini-stat-label">GitHub Repos</div>
-              <div class="mini-stat-val" id="heroRepoCount">24 <span>public</span></div>
-            </div>
-            <div class="mini-stat">
-              <div class="mini-stat-label">Top EV Accuracy</div>
-              <div class="mini-stat-val">96.52<span>%</span></div>
-            </div>
-            <div class="mini-stat">
-              <div class="mini-stat-label">Flights Modeled</div>
-              <div class="mini-stat-val">150K <span>rows</span></div>
+          <div class="card-tabs" role="tablist" aria-label="Profile card views">
+            <button class="card-tab active" type="button" data-card-tab="live">Live Apps</button>
+            <button class="card-tab" type="button" data-card-tab="terminal">&gt;_ Terminal</button>
+            <button class="card-tab" type="button" data-card-tab="stats">Snapshot</button>
+          </div>
+
+          <!-- Pane 1: Live Deployments -->
+          <div class="card-pane active" data-card-pane="live">
+            <div class="live-launch-list">
+              <div class="live-launch-head">
+                <span>Verified Public Deployments</span>
+                <span style="color:var(--accent);">HTTP 200 &bull; Online</span>
+              </div>
+              <a class="live-launch-item" href="https://langgraph-ai-chatbot-siddhesh.streamlit.app/" target="_blank" rel="noopener noreferrer">
+                <span class="live-launch-left"><span class="live-dot"></span><span class="live-launch-title">LangGraph Voice &amp; RAG Chatbot</span></span>
+                <span class="live-launch-tag">LIVE ↗</span>
+              </a>
+              <a class="live-launch-item" href="https://ev-battery-failure-predictor.streamlit.app/" target="_blank" rel="noopener noreferrer">
+                <span class="live-launch-left"><span class="live-dot"></span><span class="live-launch-title">EV Battery Failure Predictor</span></span>
+                <span class="live-launch-tag">LIVE ↗</span>
+              </a>
+              <a class="live-launch-item" href="https://siddhesh45687.github.io/EV_Battery_Failure_Prediction/" target="_blank" rel="noopener noreferrer">
+                <span class="live-launch-left"><span class="live-dot"></span><span class="live-launch-title">EV Battery Analytics Dashboard</span></span>
+                <span class="live-launch-tag">PAGES ↗</span>
+              </a>
+              <a class="live-launch-item" href="https://stroke-risk-prediction-fpaah3sljgcot99nxuy9wm.streamlit.app/" target="_blank" rel="noopener noreferrer">
+                <span class="live-launch-left"><span class="live-dot"></span><span class="live-launch-title">Stroke Health Risk Predictor</span></span>
+                <span class="live-launch-tag">LIVE ↗</span>
+              </a>
             </div>
           </div>
 
-          <div class="live-launch-list">
-            <div class="live-launch-head">
-              <span>Verified Live Deployments</span>
-              <span style="color:var(--accent);">HTTP 200 &bull; Online</span>
+          <!-- Pane 2: Interactive Mini-Terminal -->
+          <div class="card-pane" data-card-pane="terminal">
+            <div class="mini-terminal">
+              <div class="term-bar">
+                <span class="term-dots"><i></i><i></i><i></i></span>
+                <span>siddhesh@portfolio:~</span>
+                <span>zsh</span>
+              </div>
+              <div class="term-output" id="termOutput">
+                <div class="term-line info">Welcome! Type a command or click a chip below.</div>
+                <div class="term-line cmd">$ whoami</div>
+                <div class="term-line">Siddhesh Mange — B.Sc. DS &amp; AI (CGPA 9.36/10) • Mumbai</div>
+              </div>
+              <form class="term-input-row" id="termForm" autocomplete="off">
+                <span class="term-prompt">$</span>
+                <input type="text" id="termInput" placeholder="Try: help, projects, skills, live, resume" aria-label="Interactive terminal input">
+              </form>
             </div>
-            <a class="live-launch-item" href="https://langgraph-ai-chatbot-siddhesh.streamlit.app/" target="_blank" rel="noopener noreferrer">
-              <span class="live-launch-left"><span class="live-dot"></span><span class="live-launch-title">LangGraph Voice &amp; RAG Chatbot</span></span>
-              <span class="live-launch-tag">LIVE ↗</span>
-            </a>
-            <a class="live-launch-item" href="https://ev-battery-failure-predictor.streamlit.app/" target="_blank" rel="noopener noreferrer">
-              <span class="live-launch-left"><span class="live-dot"></span><span class="live-launch-title">EV Battery Failure Predictor</span></span>
-              <span class="live-launch-tag">LIVE ↗</span>
-            </a>
-            <a class="live-launch-item" href="https://siddhesh45687.github.io/EV_Battery_Failure_Prediction/" target="_blank" rel="noopener noreferrer">
-              <span class="live-launch-left"><span class="live-dot"></span><span class="live-launch-title">EV Battery Analytics Dashboard</span></span>
-              <span class="live-launch-tag">PAGES ↗</span>
-            </a>
-            <a class="live-launch-item" href="https://stroke-risk-prediction-fpaah3sljgcot99nxuy9wm.streamlit.app/" target="_blank" rel="noopener noreferrer">
-              <span class="live-launch-left"><span class="live-dot"></span><span class="live-launch-title">Stroke Health Risk Predictor</span></span>
-              <span class="live-launch-tag">LIVE ↗</span>
-            </a>
+            <div class="term-chips">
+              <button class="term-chip" type="button" data-term-cmd="help">help</button>
+              <button class="term-chip" type="button" data-term-cmd="projects">projects</button>
+              <button class="term-chip" type="button" data-term-cmd="metrics">metrics</button>
+              <button class="term-chip" type="button" data-term-cmd="skills">skills</button>
+              <button class="term-chip" type="button" data-term-cmd="live">live</button>
+              <button class="term-chip" type="button" data-term-cmd="clear">clear</button>
+            </div>
+          </div>
+
+          <!-- Pane 3: Stats Snapshot -->
+          <div class="card-pane" data-card-pane="stats">
+            <div class="hero-mini-grid">
+              <div class="mini-stat">
+                <div class="mini-stat-label">Academic CGPA</div>
+                <div class="mini-stat-val">9.36 <span>/ 10</span></div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">GitHub Repos</div>
+                <div class="mini-stat-val" id="heroRepoCount">25 <span>public</span></div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">EV Accuracy</div>
+                <div class="mini-stat-val">96.52<span>%</span></div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Flights Modeled</div>
+                <div class="mini-stat-val">150K <span>rows</span></div>
+              </div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-sm btn-primary" style="flex:1;" href="resume-enhanced.html" target="_blank" rel="noopener noreferrer">Enhanced CV ↗</a>
+              <button class="btn btn-sm" style="flex:1;" type="button" id="heroCopyUrlBtn">Copy Site URL</button>
+            </div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- PROOF METRICS STRIP -->
-    <section class="metrics-strip" aria-label="Key achievements">
+    <!-- CONTINUOUS TECH STACK MARQUEE -->
+    <div class="marquee-band" aria-label="Core technology stack">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- PROOF METRICS & BENTO VALUE MATRIX -->
+    <section class="metrics-strip" aria-label="Key achievements and core strengths">
       <div class="container">
         <div class="metrics-grid reveal">
-          <div class="metric-box">
+          <div class="metric-box spotlight">
             <div class="metric-value"><span data-count="9.36" data-decimals="2">9.36</span><span class="accent">/10</span></div>
             <div class="metric-label">B.Sc. DS &amp; AI CGPA</div>
           </div>
-          <div class="metric-box">
-            <div class="metric-value"><span id="metricRepoCount" data-count="24">24</span><span class="accent">+</span></div>
+          <div class="metric-box spotlight">
+            <div class="metric-value"><span id="metricRepoCount" data-count="25">25</span><span class="accent">+</span></div>
             <div class="metric-label">Public GitHub Repos</div>
           </div>
-          <div class="metric-box">
+          <div class="metric-box spotlight">
             <div class="metric-value"><span data-count="4">4</span></div>
-            <div class="metric-label">Live Deployed Web URLs</div>
+            <div class="metric-label">Live Deployed Apps</div>
           </div>
-          <div class="metric-box">
+          <div class="metric-box spotlight">
             <div class="metric-value"><span data-count="96.52" data-decimals="2">96.52</span><span class="accent">%</span></div>
-            <div class="metric-label">EV Battery XGBoost Acc</div>
+            <div class="metric-label">EV XGBoost Accuracy</div>
           </div>
-          <div class="metric-box">
+          <div class="metric-box spotlight">
             <div class="metric-value"><span data-count="150">150</span><span class="accent">K</span></div>
-            <div class="metric-label">Flights in AeroPredict AI</div>
+            <div class="metric-label">Flights in AeroPredict</div>
           </div>
-          <div class="metric-box">
+          <div class="metric-box spotlight">
             <div class="metric-value"><span data-count="5">5</span></div>
             <div class="metric-label">Verified Certifications</div>
           </div>
+        </div>
+
+        <div class="bento-value-grid reveal">
+          <article class="bento-card spotlight">
+            <div class="bento-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+            <h3>End-to-End ML Delivery</h3>
+            <p>From leakage-safe ingestion, feature engineering &amp; SMOTE balancing straight to serialized models, FastAPI endpoints, and live web apps.</p>
+          </article>
+          <article class="bento-card spotlight">
+            <div class="bento-icon cyan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div>
+            <h3>Agentic GenAI &amp; RAG</h3>
+            <p>Cyclic LangGraph agents, Gemini 2.5 tool calling, per-thread FAISS vector retrieval, SQLite chat persistence, and browser voice I/O.</p>
+          </article>
+          <article class="bento-card spotlight">
+            <div class="bento-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+            <h3>Calibration &amp; Rigor</h3>
+            <p>Beyond accuracy: PR-AUC, MCC, Balanced Accuracy, Brier calibration, chronological holdouts, SHAP explanations, and PSI/KS drift checks.</p>
+          </article>
+          <article class="bento-card spotlight">
+            <div class="bento-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <h3>Consistent Builder</h3>
+            <p>9.36/10 academic standing backed by 23+ public repositories, 5 certifications, active LeetCode practice, and verified live URLs.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -236,7 +325,7 @@
             <span class="eyebrow">Featured Case Studies</span>
             <h2 class="section-title">Resume Projects + 3 Top GitHub Additions</h2>
             <p class="section-desc">
-              All <strong>3 projects from your resume</strong> alongside the <strong>3 strongest projects fetched directly from GitHub</strong> — with verified metrics, interactive model visuals, live Streamlit apps, and source code.
+              Hover cards for spotlight illumination &amp; micro-tilt. Click any card for deep architectural walkthroughs, verified benchmark charts, and prev/next keyboard navigation.
             </p>
           </div>
           <a class="btn btn-sm" href="https://github.com/Siddhesh45687?tab=repositories" target="_blank" rel="noopener noreferrer">
@@ -255,28 +344,165 @@
       </div>
     </section>
 
-    <!-- RESUME LAB: 3 GITHUB PROJECTS ADDED -->
+    <!-- INTERACTIVE ML ENGINEERING PLAYGROUND -->
+    <section class="section playground-section" id="playground">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Interactive Engineering Lab</span>
+            <h2 class="section-title">Hands-On ML Playground</h2>
+            <p class="section-desc">Explore how my models behave right inside the browser — inspect real holdout confusion matrices, adjust risk telemetry factors, and step through an LSTM sequence pipeline.</p>
+          </div>
+        </div>
+
+        <div class="pg-shell reveal">
+          <div class="pg-tabs" role="tablist" aria-label="Interactive ML Playground tabs">
+            <button class="pg-tab active" type="button" data-pg-tab="aero">✈ AeroPredict Confusion &amp; Tier Lab</button>
+            <button class="pg-tab" type="button" data-pg-tab="ev">⚡ EV Risk Scenario Explorer</button>
+            <button class="pg-tab" type="button" data-pg-tab="lstm">🧠 LSTM Sequence Stepper</button>
+          </div>
+
+          <!-- Lab 1: AeroPredict Verified Confusion Matrix & Generalization Inspector -->
+          <div class="pg-pane active" data-pg-pane="aero">
+            <div>
+              <span class="pg-disclaimer">Verified Evaluation Data &bull; LightGBM v1.0.0 (n = 150,000 Flights)</span>
+              <h3 style="font-family:var(--font-display);font-size:22px;margin-bottom:8px;">Airport-Tier Generalization &amp; Holdout Matrix</h3>
+              <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;">
+                Switch between the <strong>exact 24,000-flight Stratified Holdout</strong>, the <strong>30,000-flight Chronological Temporal Holdout</strong>, and Airport-Tier slices directly from <code>model_comparison_report.md</code>.
+              </p>
+              <div class="filter-bar" style="margin-bottom:12px;">
+                <button class="filter-btn active" type="button" data-aero-slice="stratified">Stratified (24K)</button>
+                <button class="filter-btn" type="button" data-aero-slice="temporal">Temporal (30K)</button>
+                <button class="filter-btn" type="button" data-aero-slice="metro">Metro Hubs (≥5K)</button>
+                <button class="filter-btn" type="button" data-aero-slice="regional">Regional (&lt;5K)</button>
+              </div>
+              <div class="tier-metrics-grid" id="aeroSliceCards"></div>
+              <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-primary" type="button" data-open-modal="aeropredict-ai">Full AeroPredict Case Study</button>
+                <a class="btn btn-sm" href="https://github.com/Siddhesh45687/Airflight_delayed_predictior" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              </div>
+            </div>
+            <div class="gauge-panel" style="text-align:left;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong style="font-family:var(--font-mono);font-size:11.5px;color:var(--cyan);">CONFUSION MATRIX (STRATIFIED TEST &bull; n=24,000)</strong>
+                <span class="badge badge-mint">t = 0.75</span>
+              </div>
+              <div class="cm-grid">
+                <div></div>
+                <div class="cm-label">Pred On-Time (0)</div>
+                <div class="cm-label">Pred Delayed (1)</div>
+                <div class="cm-label">True On-Time (0)</div>
+                <div class="cm-cell tn"><strong>2,338</strong><span>TN &bull; 72.95% recall</span></div>
+                <div class="cm-cell err"><strong>867</strong><span>FP &bull; False Delay</span></div>
+                <div class="cm-label">True Delayed (1)</div>
+                <div class="cm-cell err"><strong>364</strong><span>FN &bull; Missed Delay</span></div>
+                <div class="cm-cell tp"><strong>20,431</strong><span>TP &bull; 98.25% recall</span></div>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-align:center;">
+                Accuracy: <strong style="color:var(--text);">94.87%</strong> &bull; Precision: <strong style="color:var(--text);">95.93%</strong> &bull; Bal Acc: <strong style="color:var(--accent);">85.60%</strong> &bull; MCC: <strong style="color:var(--accent);">0.7662</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab 2: EV Battery Risk Scenario Explorer -->
+          <div class="pg-pane" data-pg-pane="ev">
+            <div>
+              <span class="pg-disclaimer">Interactive Feature-Impact Simulator &bull; Real XGBoost Runs on Streamlit</span>
+              <h3 style="font-family:var(--font-display);font-size:22px;margin-bottom:14px;">Tune EV Battery Telemetry Factors</h3>
+              <div class="slider-row">
+                <div class="slider-head"><span>State of Health (SOH)</span><strong id="evSohVal">86%</strong></div>
+                <input type="range" id="evSoh" min="45" max="100" value="86">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Charge Cycles Completed</span><strong id="evCyclesVal">650</strong></div>
+                <input type="range" id="evCycles" min="50" max="2200" step="25" value="650">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Peak Operating Temp (°C)</span><strong id="evTempVal">36°C</strong></div>
+                <input type="range" id="evTemp" min="15" max="62" value="36">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Fast-Charging Ratio (%)</span><strong id="evFastVal">35%</strong></div>
+                <input type="range" id="evFast" min="0" max="100" value="35">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Battery Age (Years)</span><strong id="evAgeVal">3.0 yrs</strong></div>
+                <input type="range" id="evAge" min="0.5" max="10" step="0.5" value="3">
+              </div>
+              <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-sm btn-primary" href="https://ev-battery-failure-predictor.streamlit.app/" target="_blank" rel="noopener noreferrer">Open Real XGBoost App ↗</a>
+                <a class="btn btn-sm" href="https://siddhesh45687.github.io/EV_Battery_Failure_Prediction/" target="_blank" rel="noopener noreferrer">Live Dashboard ↗</a>
+              </div>
+            </div>
+            <div class="gauge-panel">
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 220 132" aria-hidden="true">
+                  <path d="M22 112 A88 88 0 0 1 198 112" fill="none" stroke="var(--surface-2)" stroke-width="16" stroke-linecap="round"/>
+                  <path id="evGaugeArc" d="M22 112 A88 88 0 0 1 198 112" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="190"/>
+                </svg>
+                <div class="gauge-val" id="evGaugeVal">31%</div>
+              </div>
+              <div class="gauge-tier" id="evGaugeTier" style="color:var(--accent);">LOW-MODERATE RISK</div>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Heuristic client-side illustration of degradation drivers; use the linked Streamlit app for exact XGBoost inference (96.52% acc / 0.9885 ROC-AUC).</p>
+              <div class="factor-list" id="evFactors"></div>
+            </div>
+          </div>
+
+          <!-- Lab 3: LSTM Sequence Pipeline Stepper -->
+          <div class="pg-pane" data-pg-pane="lstm">
+            <div>
+              <span class="pg-disclaimer">Architecture Visualizer &bull; Keras Notebook on GitHub</span>
+              <h3 style="font-family:var(--font-display);font-size:22px;margin-bottom:10px;">Step Through Next-Word LSTM Flow</h3>
+              <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;">Choose a seed phrase and click a layer to inspect how raw words transform into integer tokens, dense embeddings, recurrent LSTM state, and a Softmax next-word distribution.</p>
+              <div class="filter-bar" style="margin-bottom:14px;">
+                <button class="filter-btn active" type="button" data-lstm-seed="0">"machine learning models"</button>
+                <button class="filter-btn" type="button" data-lstm-seed="1">"deep neural networks"</button>
+                <button class="filter-btn" type="button" data-lstm-seed="2">"data science turns"</button>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:6px;">TOKENIZED INPUT SEQUENCE</div>
+              <div class="token-strip" id="lstmTokens"></div>
+              <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-primary" type="button" id="lstmSampleBtn">Highlight Top-k Token</button>
+                <a class="btn btn-sm" href="https://github.com/Siddhesh45687/Text-Generator" target="_blank" rel="noopener noreferrer">View Keras Notebook ↗</a>
+              </div>
+            </div>
+            <div class="gauge-panel" style="text-align:left;">
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--cyan);margin-bottom:6px;">ILLUSTRATIVE SOFTMAX OUTPUT DISTRIBUTION</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Conceptual next-token weights (educational preview; full model weights live in the GitHub Jupyter notebook).</div>
+              <div class="lstm-probs" id="lstmProbs"></div>
+              <div id="lstmSelectedOut" style="margin-top:16px;padding:11px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-family:var(--font-mono);font-size:12px;color:var(--text);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME LAB -->
     <section class="section resume-lab" id="resume-lab">
       <div class="container">
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">Resume Upgrade Lab</span>
             <h2 class="section-title">3 GitHub Projects Selected for Your Resume</h2>
-            <p class="section-desc">
-              I audited all 22 of your owned non-fork GitHub repositories and selected the 3 highest-impact additions covering <strong>Agentic GenAI / RAG</strong>, <strong>Production MLOps</strong>, and <strong>FastAPI Backend Engineering</strong>.
-            </p>
+            <p class="section-desc">Audited across all owned GitHub repositories to cover <strong>Agentic GenAI / RAG</strong>, <strong>Production MLOps</strong>, and <strong>FastAPI Serving</strong>.</p>
+          </div>
+          <div class="filter-bar" style="margin:0;">
+            <button class="filter-btn active" type="button" data-role-view="all">All Roles</button>
+            <button class="filter-btn" type="button" data-role-view="ai">AI / GenAI Focus</button>
+            <button class="filter-btn" type="button" data-role-view="ds">Data Scientist Focus</button>
           </div>
         </div>
 
-        <div class="lab-banner reveal">
+        <div class="lab-banner spotlight reveal">
           <div>
-            <h3>Ready-to-send 1-page ATS Resume generated</h3>
-            <p>Both your original PDF resume (with every live link fixed &amp; clickable) and an enhanced 1-page ATS version featuring these 3 GitHub projects are hosted right inside this portfolio.</p>
+            <h3>Ready-to-send 1-page ATS Resume hosted live</h3>
+            <p>Includes your original resume (every live link fixed &amp; clickable) plus an enhanced 1-page ATS version integrating these 3 GitHub projects.</p>
           </div>
           <div class="lab-banner-actions">
             <a class="btn btn-primary" href="resume-enhanced.html" target="_blank" rel="noopener noreferrer">Open Enhanced Resume ↗</a>
-            <a class="btn" href="resume.html" target="_blank" rel="noopener noreferrer">Original Resume</a>
-            <a class="btn btn-ghost" href="assets/Siddhesh_Mange_Resume.pdf" download="Siddhesh_Mange_Resume.pdf">Download PDF</a>
+            <button class="btn" type="button" id="copyAllBulletsBtn">Copy All 3 Bullets</button>
+            <a class="btn btn-ghost" href="resume.html" target="_blank" rel="noopener noreferrer">Original Resume</a>
+            <a class="btn btn-ghost" href="assets/Siddhesh_Mange_Resume.pdf" download="Siddhesh_Mange_Resume.pdf">PDF</a>
           </div>
         </div>
 
@@ -285,13 +511,13 @@
         <div class="audit-callout reveal">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <div>
-            <strong>Live Link Audit Fix:</strong> Your <code>stroke-risk-prediction</code> GitHub repo's homepage field currently points to <code>stroke-risk-prediction-three.vercel.app</code> (returns <strong>HTTP 404</strong>). This portfolio automatically links to your working Streamlit deployment (<strong>HTTP 200</strong>) from your GitHub profile README instead! You may want to update that homepage URL in GitHub repo settings.
+            <strong>Live Link Audit Fix:</strong> Your <code>stroke-risk-prediction</code> GitHub repo's homepage field points to <code>stroke-risk-prediction-three.vercel.app</code> (<strong>HTTP 404</strong>). This portfolio automatically points to your working Streamlit deployment (<strong>HTTP 200</strong>) instead.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MORE SELECTED WORK (REAL ARTIFACT SCREENSHOTS) -->
+    <!-- MORE SELECTED WORK -->
     <section class="section" id="highlights">
       <div class="container">
         <div class="section-head reveal">
@@ -303,7 +529,7 @@
         </div>
 
         <div class="highlights-grid reveal">
-          <article class="highlight-card">
+          <article class="highlight-card spotlight">
             <div class="highlight-img-wrap" data-lightbox="assets/travis-dashboard.png" data-caption="TRAVIS — Personal AI Desktop Voice Assistant powered by Gemini">
               <img src="assets/travis-dashboard.png" alt="TRAVIS Personal AI Desktop Assistant interface">
               <span class="zoom-hint">Click to zoom</span>
@@ -318,7 +544,7 @@
             </div>
           </article>
 
-          <article class="highlight-card">
+          <article class="highlight-card spotlight">
             <div class="highlight-img-wrap" data-lightbox="assets/mental-health-app.png" data-caption="Teen Mental Health Prediction Dashboard — 1,200+ records, 99.58% XGBoost accuracy">
               <img src="assets/mental-health-app.png" alt="Teen Mental Health Analysis Dashboard screenshot">
               <span class="zoom-hint">Click to zoom</span>
@@ -333,7 +559,7 @@
             </div>
           </article>
 
-          <article class="highlight-card">
+          <article class="highlight-card spotlight">
             <div class="highlight-img-wrap" data-lightbox="assets/mobile-sales-dashboard.png" data-caption="Motorola Mobile Sales Power BI Dashboard — 769M total sales, 19K units, 4K transactions">
               <img src="assets/mobile-sales-dashboard.png" alt="Motorola Mobile Sales Power BI Dashboard screenshot">
               <span class="zoom-hint">Click to zoom</span>
@@ -358,12 +584,12 @@
           <div>
             <span class="eyebrow">Technical Arsenal</span>
             <h2 class="section-title">Skills Matrix &amp; Engineering Workflow</h2>
-            <p class="section-desc">Click any skill pill below to highlight the flagship projects built with that technology.</p>
+            <p class="section-desc">Click any skill pill to cross-highlight the flagship projects built with that technology.</p>
           </div>
         </div>
 
         <div class="skills-layout reveal">
-          <div class="skills-panel">
+          <div class="skills-panel spotlight">
             <div class="filter-bar" style="margin-bottom:8px;">
               <button class="filter-btn active" type="button" data-skill-cat="all">All Skills</button>
               <button class="filter-btn" type="button" data-skill-cat="ml">ML &amp; DL</button>
@@ -378,7 +604,7 @@
             </div>
           </div>
 
-          <div class="pipeline-panel">
+          <div class="pipeline-panel spotlight">
             <span class="badge badge-mint">End-to-End Methodology</span>
             <h3 style="font-family:var(--font-display);font-size:19px;margin-top:10px;">7-Stage ML Delivery Pipeline</h3>
             <div class="pipeline-steps">
@@ -402,17 +628,17 @@
           <div>
             <span class="eyebrow">Live GitHub Sync</span>
             <h2 class="section-title">Explore All Public Repositories</h2>
-            <p class="section-desc">Live-synced from <strong>github.com/Siddhesh45687</strong> with built-in verified fallback so it loads instantly anytime.</p>
+            <p class="section-desc">Live-synced from <strong>github.com/Siddhesh45687</strong> with real-time language analytics and verified fallback.</p>
           </div>
           <a class="btn btn-sm" href="https://github.com/Siddhesh45687" target="_blank" rel="noopener noreferrer">Open GitHub Profile ↗</a>
         </div>
 
-        <div class="gh-summary-card reveal">
+        <div class="gh-summary-card spotlight reveal">
           <img class="gh-avatar" src="assets/avatar.jpg" alt="Siddhesh45687 avatar">
           <div class="gh-summary-meta">
             <h3>
               Siddhesh45687
-              <span class="gh-status-line" id="ghSyncStatus">&bull; Verified Snapshot (22 owned repos)</span>
+              <span class="gh-status-line" id="ghSyncStatus">&bull; Verified Snapshot</span>
             </h3>
             <p>Data Scientist | Proficient in Python, R, SQL | Passionate about Machine Learning, Deep Learning, LangGraph &amp; FastAPI &bull; Mumbai, Maharashtra</p>
           </div>
@@ -422,7 +648,17 @@
           </div>
         </div>
 
-        <div class="gh-contrib-wrap reveal">
+        <!-- Live Computed Language Distribution Stacked Bar -->
+        <div class="lang-chart-card spotlight reveal">
+          <div class="lang-chart-head">
+            <span>REPOSITORY LANGUAGE DISTRIBUTION &bull; COMPUTED LIVE</span>
+            <span id="langTotalLabel">—</span>
+          </div>
+          <div class="lang-bar" id="langBar"></div>
+          <div class="lang-legend" id="langLegend"></div>
+        </div>
+
+        <div class="gh-contrib-wrap spotlight reveal">
           <div class="gh-contrib-head">
             <span>GITHUB CONTRIBUTION ACTIVITY &bull; @SIDDHESH45687</span>
             <a href="https://github.com/Siddhesh45687" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">View full graph ↗</a>
@@ -466,7 +702,7 @@
         </div>
 
         <div class="bg-grid reveal">
-          <div class="info-card">
+          <div class="info-card spotlight">
             <h3>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
               Education
@@ -484,7 +720,7 @@
             </div>
           </div>
 
-          <div class="info-card">
+          <div class="info-card spotlight">
             <h3>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
               Additional Experience
@@ -504,27 +740,27 @@
         </div>
 
         <div class="certs-grid reveal">
-          <div class="cert-card">
+          <div class="cert-card spotlight">
             <div class="cert-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
             <strong>Python Machine Learning Bootcamp</strong>
             <span>CERTIFICATION 01</span>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight">
             <div class="cert-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg></div>
             <strong>30 Days SQL Micro Course</strong>
             <span>CERTIFICATION 02</span>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight">
             <div class="cert-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
             <strong>Data Science Job Simulation</strong>
             <span>CERTIFICATION 03</span>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight">
             <div class="cert-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
             <strong>FastAPI For Machine Learning</strong>
             <span>CERTIFICATION 04</span>
           </div>
-          <div class="cert-card">
+          <div class="cert-card spotlight">
             <div class="cert-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
             <strong>Data Analytics &amp; Business Intelligence</strong>
             <span>CERTIFICATION 05</span>
@@ -533,7 +769,7 @@
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
+    <!-- CONTACT -->
     <section class="section" id="contact">
       <div class="container">
         <div class="section-head reveal">
@@ -542,13 +778,17 @@
             <h2 class="section-title">Let's build something impactful together.</h2>
             <p class="section-desc">Available for Data Science, Data Analytics, Machine Learning, and AI Engineering internships &amp; entry-level roles.</p>
           </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" type="button" id="downloadVcardBtn">Download vCard (.vcf)</button>
+            <button class="btn btn-sm btn-primary" type="button" data-copy="https://siddhesh45687.github.io/" data-label="Portfolio URL">Share Portfolio URL</button>
+          </div>
         </div>
 
         <div class="contact-grid reveal">
-          <div class="contact-panel">
+          <div class="contact-panel spotlight">
             <span class="badge badge-mint"><span class="pulse-dot" style="width:6px;height:6px;"></span> Responds Quickly</span>
             <h3 style="font-family:var(--font-display);font-size:22px;margin-top:14px;">Direct Contact</h3>
-            <p style="font-size:14px;color:var(--text-secondary);margin-top:6px;">Reach out directly via email, phone, or LinkedIn — every link and copy button is live.</p>
+            <p style="font-size:14px;color:var(--text-secondary);margin-top:6px;">Every link, copy button, and vCard export works instantly.</p>
 
             <div class="contact-methods">
               <div class="contact-row">
@@ -561,7 +801,6 @@
                   <a class="btn btn-xs btn-primary" href="mailto:siddheshmange4@gmail.com">Email</a>
                 </div>
               </div>
-
               <div class="contact-row">
                 <div class="contact-row-info">
                   <span class="contact-row-label">Phone / WhatsApp</span>
@@ -572,7 +811,6 @@
                   <a class="btn btn-xs btn-primary" href="tel:+919137863373">Call</a>
                 </div>
               </div>
-
               <div class="contact-row">
                 <div class="contact-row-info">
                   <span class="contact-row-label">LinkedIn</span>
@@ -582,7 +820,6 @@
                   <a class="btn btn-xs" href="https://www.linkedin.com/in/siddheshmange/" target="_blank" rel="noopener noreferrer">Open ↗</a>
                 </div>
               </div>
-
               <div class="contact-row">
                 <div class="contact-row-info">
                   <span class="contact-row-label">GitHub</span>
@@ -595,9 +832,9 @@
             </div>
           </div>
 
-          <div class="contact-panel">
+          <div class="contact-panel spotlight">
             <h3 style="font-family:var(--font-display);font-size:22px;margin-bottom:6px;">Send a Message</h3>
-            <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:18px;">Fill out this form to launch a pre-filled email in your mail client or copy the formatted message in one click.</p>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:18px;">Opens a pre-filled email draft or copies the formatted message straight to your clipboard.</p>
 
             <form id="contactForm" novalidate>
               <div class="form-grid">
@@ -643,10 +880,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-copy">
-        &copy; <span id="year">2026</span> <strong>Siddhesh Mange</strong> &bull; Built with precision HTML, CSS &amp; Vanilla JS &bull; Live-synced with GitHub.
+        &copy; <span id="year">2026</span> <strong>Siddhesh Mange</strong> &bull; Obsidian Studio Portfolio v2.0 &bull; Live on GitHub Pages.
       </div>
       <div class="footer-links">
         <a href="#projects">Projects</a>
+        <a href="#playground">Playground</a>
         <a href="#resume-lab">Resume Lab</a>
         <a href="resume-enhanced.html" target="_blank" rel="noopener noreferrer">Enhanced CV</a>
         <a href="https://github.com/Siddhesh45687" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -655,6 +893,18 @@
       </div>
     </div>
   </footer>
+
+  <!-- FLOATING QUICK DOCK -->
+  <nav class="floating-dock" id="floatingDock" aria-label="Quick section dock">
+    <a class="dock-item" href="#top">Top</a>
+    <a class="dock-item" href="#projects">Projects</a>
+    <a class="dock-item dock-hide-sm" href="#playground">Playground</a>
+    <a class="dock-item dock-hide-sm" href="#resume-lab">Resume Lab</a>
+    <a class="dock-item" href="#github">GitHub</a>
+    <a class="dock-item" href="#contact">Contact</a>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button class="dock-item" type="button" id="dockCmdBtn" aria-label="Open command palette">⌘K</button>
+  </nav>
 
   <!-- CASE STUDY MODAL -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
@@ -669,7 +919,7 @@
     <div class="cmd-panel">
       <div class="cmd-input-row">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="cmdInput" placeholder="Jump to section, open live app, copy email, toggle theme..." autocomplete="off">
+        <input type="text" id="cmdInput" placeholder="Jump to section, open live app, terminal, copy email..." autocomplete="off">
         <button class="btn btn-xs btn-ghost" type="button" id="cmdClose">ESC</button>
       </div>
       <div class="cmd-results" id="cmdResults"></div>
@@ -685,12 +935,10 @@
     </div>
   </div>
 
-  <!-- BACK TO TOP -->
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <!-- TOASTS -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="app.js" defer></script>
