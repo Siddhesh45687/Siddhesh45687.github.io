@@ -1858,8 +1858,12 @@
   backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   document.getElementById("year").textContent = String(new Date().getFullYear());
 
-  // Boot initial route from URL hash
-  navigateTo(parseRouteFromHash(), false);
+  // Always land every visitor on Slide 01 (Home) at the very top on initial load
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (window.location.hash && window.location.hash !== "#/home") {
+    history.replaceState(null, "", `${window.location.pathname}${window.location.search}#/home`);
+  }
+  navigateTo("home", false);
 
   const countObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

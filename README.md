@@ -1,19 +1,18 @@
-# Siddhesh Mange — Live Portfolio Website
+# Siddhesh Mange — Live 7-Slide Portfolio Website
 
-Personal interactive Data Science, Machine Learning & AI Engineering portfolio for **Siddhesh Mange** (`Siddhesh45687`), built with pure modern HTML, CSS, and Vanilla JS (zero build step) and live-synced with the GitHub API.
+Public interactive Data Science, Machine Learning & AI Engineering portfolio for **Siddhesh Mange** (`Siddhesh45687`), built with zero-build HTML, CSS, and Vanilla JS and hosted live on GitHub Pages.
 
-## Live Sections & Features
-- **Interactive Hero & Telemetry Card** with subtle neural-network canvas and one-click launchers for all live deployments
-- **6 Flagship Case Studies** (3 from resume + 3 fetched from GitHub: LangGraph AI Chatbot, AeroPredict AI, FastAPI & Pydantic v2 ML)
-  - Real 6-model benchmark comparison chart for AeroPredict AI (Temporal vs. Stratified holdouts)
-  - Interactive LangGraph `StateGraph` tool explorer
-  - Interactive LSTM Embedding–Softmax sequence explorer
-  - Interactive FastAPI & Pydantic v2 REST endpoint explorer
-  - Zoomable real project artifacts (ROC/PR/Calibration, SHAP, Stroke EDA, Mental Health, Power BI, TRAVIS)
-- **Resume Lab** with copy-ready ATS bullets + printable 1-page `resume.html` and `resume-enhanced.html`
-- **Interactive Skills Matrix** with cross-project highlighting
-- **Live GitHub Explorer** synced with `https://api.github.com/users/Siddhesh45687/repos` (with verified fallback)
-- **Command Palette (`Ctrl+K`)**, Dark/Light theme toggle, scroll-spy nav, and validated email/clipboard contact form
+**Live Site:** https://siddhesh45687.github.io/
+
+## Slides & Features
+- **Top-Right `Slides` Controls** — `‹ 01 / 07 ›` stepper counter, clickable 7-segment progress rail, right-side glassmorphic drawer, `←`/`→` flip, `1`–`7` direct jump, and `Ctrl+K` keyboard-navigable Command Palette.
+- **01 · Home & Live Apps** — Every fresh visit lands straight at the top of Slide 01 with a `164×164` studio portrait, live Mumbai IST clock, neural constellation canvas (auto-paused off-slide), interactive 3-tab Hero card (Live Apps / `>_ Terminal` / Snapshot), tech marquee, and page directory.
+- **02 · Projects & Resume Lab** — 6 flagship case studies (3 resume + 3 GitHub additions: LangGraph AI Chatbot, AeroPredict AI, FastAPI & Pydantic v2 ML), interactive benchmarks & architecture explorers, ATS bullet copier, zoomable real screenshots, and verified link audit badge.
+- **03 · Interactive ML Playground** — AeroPredict verified holdout & airport-tier matrix, EV battery risk scenario gauge, and LSTM sequence stepper.
+- **04 · Skills & ML Workflow** — 30 interactive skills (click any pill to filter Projects) + 7-stage delivery pipeline.
+- **05 · Academic & Credentials** — B.Sc. DS & AI (9.36/10 CGPA), Enfuse Solutions experience, 5 certifications, and printable resumes (`resume-enhanced.html`, `resume.html`, and original PDF).
+- **06 · Live GitHub Explorer** — Real-time repo sync, language distribution chart, contribution heatmap, search, filter, and sort.
+- **07 · Contact & Connect** — Dedicated **Email (Instant Notify)** delivery via FormSubmit (showing sender's Name & Email ID with `Reply-To`), dedicated **WhatsApp** messaging channel, vCard (`.vcf`) download, and clipboard helpers.
 
 ## Verified Live App Links
 - **LangGraph Multi-Utility, Voice & RAG Chatbot:** https://langgraph-ai-chatbot-siddhesh.streamlit.app/
@@ -21,7 +20,5 @@ Personal interactive Data Science, Machine Learning & AI Engineering portfolio f
 - **EV Battery Analytics Dashboard (GitHub Pages):** https://siddhesh45687.github.io/EV_Battery_Failure_Prediction/
 - **Stroke Health Risk Predictor (Streamlit):** https://stroke-risk-prediction-fpaah3sljgcot99nxuy9wm.streamlit.app/
 
-## Deploying Live (Public URL)
-Push this repository as `Siddhesh45687/Siddhesh45687.github.io` on GitHub and enable **Settings → Pages → Deploy from branch (`main` / `/ (root)`)**.
-Your live portfolio will be publicly accessible at:
-**`https://siddhesh45687.github.io/`**
+## SEO & Share Readiness
+Includes `1200×630` Open Graph card (`assets/og-card.png`), Twitter summary card metadata, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
