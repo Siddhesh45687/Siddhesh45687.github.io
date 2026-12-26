@@ -584,27 +584,27 @@ html { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.35) transpa
 .hero-card-id { display: flex; align-items: center; gap: 14px; }
 .avatar-wrap {
   position: relative;
-  width: 66px;
-  height: 66px;
-  border-radius: 17px;
-  padding: 2.5px;
+  width: 88px;
+  height: 88px;
+  border-radius: 21px;
+  padding: 3px;
   background: linear-gradient(135deg, var(--accent), var(--cyan));
   flex-shrink: 0;
-  box-shadow: 0 8px 24px rgba(16, 240, 160, 0.22);
+  box-shadow: 0 10px 28px rgba(16, 240, 160, 0.25);
 }
 .avatar-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  border-radius: 14.5px;
+  border-radius: 18px;
 }
 .avatar-status {
   position: absolute;
   bottom: -2px;
   right: -2px;
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: var(--accent);
   border: 3px solid var(--surface-solid);
@@ -1319,7 +1319,7 @@ input[type="range"]::-moz-range-thumb {
   border: 1px solid var(--border);
   margin-bottom: 18px;
 }
-.gh-avatar { width: 62px; height: 62px; border-radius: 15px; border: 1px solid var(--border-strong); object-fit: cover; }
+.gh-avatar { width: 78px; height: 78px; border-radius: 18px; border: 1px solid var(--border-strong); object-fit: cover; object-position: center top; }
 .gh-summary-meta h3 { font-family: var(--font-display); font-size: 18.5px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .gh-summary-meta p { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
 .gh-status-line { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
@@ -2017,6 +2017,9 @@ input[type="range"]::-moz-range-thumb {
 }
 @media (max-width: 640px) {
   .container { padding: 0 16px; }
+  .avatar-wrap { width: 74px; height: 74px; border-radius: 18px; }
+  .avatar-wrap img { border-radius: 15px; }
+  .gh-avatar { width: 68px; height: 68px; border-radius: 16px; }
   .projects-grid, .lab-grid, .highlights-grid, .repos-grid, .certs-grid, .form-grid, .bento-value-grid, .tier-metrics-grid { grid-template-columns: 1fr; }
   .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bench-row { grid-template-columns: 110px minmax(0, 1fr) 54px; font-size: 11.5px; }
