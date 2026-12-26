@@ -25,6 +25,7 @@
     contact: "Contact — Siddhesh Mange"
   };
   let currentPage = "home";
+  let startNeuralLoop = null;
 
   function parseRouteFromHash() {
     const raw = (window.location.hash || "").replace(/^#\/?/, "").split("?")[0].trim().toLowerCase();
@@ -37,7 +38,11 @@
   }
 
   function activateProjSubtab(subKey) {
-    document.querySelectorAll("[data-proj-tab]").forEach((b) => b.classList.toggle("active", b.dataset.projTab === subKey));
+    document.querySelectorAll("[data-proj-tab]").forEach((b) => {
+      const active = b.dataset.projTab === subKey;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
     document.querySelectorAll("[data-proj-pane]").forEach((p) => p.classList.toggle("active", p.dataset.projPane === subKey));
   }
 
@@ -59,24 +64,32 @@
     navigateTo(VALID_PAGES[nextIdx], true);
   }
 
+  let slidesTriggerEl = null;
   function openSlidesDrawer() {
     const d = document.getElementById("slidesDrawer");
     const t = document.getElementById("slidesToggle");
     if (!d) return;
+    slidesTriggerEl = document.activeElement;
     d.classList.add("open");
     d.setAttribute("aria-hidden", "false");
     if (t) t.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
+    const closeBtn = document.getElementById("slidesClose");
+    if (closeBtn) setTimeout(() => closeBtn.focus(), 40);
   }
 
-  function closeSlidesDrawer() {
+  function closeSlidesDrawer(restoreFocus = false) {
     const d = document.getElementById("slidesDrawer");
     const t = document.getElementById("slidesToggle");
-    if (!d) return;
+    if (!d || !d.classList.contains("open")) return;
     d.classList.remove("open");
     d.setAttribute("aria-hidden", "true");
     if (t) t.setAttribute("aria-expanded", "false");
     if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
+    if (restoreFocus && slidesTriggerEl && typeof slidesTriggerEl.focus === "function") {
+      slidesTriggerEl.focus();
+      slidesTriggerEl = null;
+    }
   }
 
   function navigateTo(target, updateHash = true) {
@@ -103,7 +116,16 @@
       }
     });
     document.querySelectorAll("#slidesList .slide-item").forEach((item) => {
-      item.classList.toggle("active", item.dataset.route === page);
+      const isAct = item.dataset.route === page;
+      item.classList.toggle("active", isAct);
+      if (isAct) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    });
+    document.querySelectorAll("#slideProgressBar .slide-progress-seg").forEach((seg, idx) => {
+      seg.classList.toggle("active", idx === nextIdx);
+      seg.classList.toggle("passed", idx < nextIdx);
+      if (idx === nextIdx) seg.setAttribute("aria-current", "page");
+      else seg.removeAttribute("aria-current");
     });
     const counter = document.getElementById("slideCounter");
     if (counter) counter.textContent = `${pad2(nextIdx + 1)} / ${pad2(VALID_PAGES.length)}`;
@@ -116,9 +138,12 @@
       const nextHash = subtab && subtab !== "flagship" ? `#/${subtab}` : `#/${page}`;
       if (window.location.hash !== nextHash) window.location.hash = nextHash;
     }
-    if (page === "home") setTimeout(() => window.dispatchEvent(new Event("resize")), 20);
+    if (page === "home") {
+      setTimeout(() => window.dispatchEvent(new Event("resize")), 20);
+      if (typeof startNeuralLoop === "function") startNeuralLoop();
+    }
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
-    closeSlidesDrawer();
+    closeSlidesDrawer(false);
   }
 
   document.querySelectorAll("[data-proj-tab]").forEach((btn) => {
@@ -612,6 +637,8 @@
     const isLight = theme === "light";
     iconSun.style.display = isLight ? "none" : "block";
     iconMoon.style.display = isLight ? "block" : "none";
+    const meta = document.getElementById("themeColorMeta");
+    if (meta) meta.setAttribute("content", isLight ? "#f6f8fb" : "#05070b");
   }
   applyTheme(localStorage.getItem("sm_theme") || "dark");
   themeToggle.addEventListener("click", () => {
@@ -658,10 +685,31 @@
      6. HERO 3-TAB CARD & INTERACTIVE MINI-TERMINAL
      ------------------------------------------------------------------------ */
   function activateHeroTab(name) {
-    document.querySelectorAll("[data-card-tab]").forEach((t) => t.classList.toggle("active", t.dataset.cardTab === name));
+    document.querySelectorAll("[data-card-tab]").forEach((t) => {
+      const active = t.dataset.cardTab === name;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
     document.querySelectorAll("[data-card-pane]").forEach((p) => p.classList.toggle("active", p.dataset.cardPane === name));
     if (name === "terminal") setTimeout(() => document.getElementById("termInput").focus(), 60);
   }
+  function updateIstClock() {
+    const el = document.getElementById("istClock");
+    if (!el) return;
+    try {
+      const timeStr = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).format(new Date()).toUpperCase();
+      el.textContent = `${timeStr} IST`;
+    } catch {
+      el.textContent = "IST";
+    }
+  }
+  updateIstClock();
+  setInterval(updateIstClock, 30000);
   document.querySelectorAll("[data-card-tab]").forEach((btn) => {
     btn.addEventListener("click", () => activateHeroTab(btn.dataset.cardTab));
   });
@@ -754,7 +802,7 @@
                 <span class="project-cat">${esc(p.category)}</span>
                 <span class="project-date">${esc(p.date)}</span>
               </div>
-              <h3 class="project-title"><a href="#projects" data-open-modal="${esc(p.id)}">${esc(p.title)}</a></h3>
+              <h3 class="project-title"><a href="#/projects" data-open-modal="${esc(p.id)}">${esc(p.title)}</a></h3>
               <p class="project-desc">${esc(p.shortDesc)}</p>
               <div class="kpi-row">
                 ${p.kpis.map((k) => `<span class="kpi-chip">${esc(k.label)}: <strong>${esc(k.value)}</strong></span>`).join("")}
@@ -790,7 +838,11 @@
   document.querySelectorAll("[data-pg-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.pgTab;
-      document.querySelectorAll("[data-pg-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("[data-pg-tab]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
       document.querySelectorAll("[data-pg-pane]").forEach((p) => p.classList.toggle("active", p.dataset.pgPane === target));
     });
   });
@@ -1396,8 +1448,13 @@
       if (userRes.ok) {
         const user = await userRes.json();
         if (typeof user.public_repos === "number") {
-          document.getElementById("heroRepoCount").innerHTML = `${user.public_repos} <span>public</span>`;
-          document.getElementById("metricRepoCount").textContent = String(user.public_repos);
+          const heroCount = document.getElementById("heroRepoCount");
+          const metricCount = document.getElementById("metricRepoCount");
+          if (heroCount) heroCount.innerHTML = `${user.public_repos} <span>public</span>`;
+          if (metricCount) {
+            metricCount.dataset.count = String(user.public_repos);
+            metricCount.textContent = String(user.public_repos);
+          }
         }
       }
       if (manual) showToast(`Synced ${owned.length} live repositories from GitHub`);
@@ -1455,14 +1512,35 @@
     { label: "Toggle Light / Dark Theme", cat: "PREF", action: () => themeToggle.click() }
   ];
 
+  let cmdSelectedIdx = 0;
+  let cmdFiltered = CMD_ITEMS;
+  let cmdTriggerEl = null;
+
+  function updateCmdSelection(nextIdx, scroll = false) {
+    const items = cmdResults.querySelectorAll(".cmd-item");
+    if (!items.length) return;
+    cmdSelectedIdx = (nextIdx + items.length) % items.length;
+    items.forEach((el, i) => el.classList.toggle("selected", i === cmdSelectedIdx));
+    if (scroll && items[cmdSelectedIdx]) items[cmdSelectedIdx].scrollIntoView({ block: "nearest" });
+  }
+
+  function runSelectedCmd() {
+    const item = cmdFiltered[cmdSelectedIdx];
+    if (!item) return;
+    closeModal(cmdModal);
+    item.action();
+  }
+
   function renderCmd(query = "") {
     const q = query.trim().toLowerCase();
-    const list = q ? CMD_ITEMS.filter((i) => i.label.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q)) : CMD_ITEMS;
-    cmdResults.innerHTML = list.length
-      ? list.map((item, idx) => `<button class="cmd-item ${idx === 0 ? "selected" : ""}" type="button" data-cmd-idx="${CMD_ITEMS.indexOf(item)}"><span>${esc(item.label)}</span><span class="cmd-item-cat">${esc(item.cat)}</span></button>`).join("")
+    cmdFiltered = q ? CMD_ITEMS.filter((i) => i.label.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q)) : CMD_ITEMS;
+    cmdSelectedIdx = 0;
+    cmdResults.innerHTML = cmdFiltered.length
+      ? cmdFiltered.map((item, idx) => `<button class="cmd-item ${idx === 0 ? "selected" : ""}" type="button" data-cmd-pos="${idx}"><span>${esc(item.label)}</span><span class="cmd-item-cat">${esc(item.cat)}</span></button>`).join("")
       : `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:13px;">No matching commands.</div>`;
   }
   function openCmd(preset = "") {
+    cmdTriggerEl = document.activeElement;
     cmdInput.value = preset;
     renderCmd(preset);
     cmdModal.classList.add("open");
@@ -1473,34 +1551,61 @@
   document.getElementById("cmdBtn").addEventListener("click", () => openCmd(""));
   const heroLiveBtn = document.getElementById("heroLiveBtn");
   if (heroLiveBtn) heroLiveBtn.addEventListener("click", () => openCmd("LIVE APP"));
-  document.getElementById("cmdClose").addEventListener("click", () => closeModal(cmdModal));
-  cmdModal.addEventListener("click", (e) => { if (e.target === cmdModal) closeModal(cmdModal); });
-  cmdInput.addEventListener("input", () => renderCmd(cmdInput.value));
-  cmdResults.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-cmd-idx]");
-    if (!btn) return;
-    const item = CMD_ITEMS[Number(btn.dataset.cmdIdx)];
+  document.getElementById("cmdClose").addEventListener("click", () => {
     closeModal(cmdModal);
-    if (item) item.action();
+    if (cmdTriggerEl && typeof cmdTriggerEl.focus === "function") cmdTriggerEl.focus();
+  });
+  cmdModal.addEventListener("click", (e) => {
+    if (e.target === cmdModal) {
+      closeModal(cmdModal);
+      if (cmdTriggerEl && typeof cmdTriggerEl.focus === "function") cmdTriggerEl.focus();
+    }
+  });
+  cmdInput.addEventListener("input", () => renderCmd(cmdInput.value));
+  cmdInput.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); updateCmdSelection(cmdSelectedIdx + 1, true); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); updateCmdSelection(cmdSelectedIdx - 1, true); }
+    else if (e.key === "Enter") { e.preventDefault(); runSelectedCmd(); }
+  });
+  cmdResults.addEventListener("mousemove", (e) => {
+    const btn = e.target.closest("[data-cmd-pos]");
+    if (!btn) return;
+    const pos = Number(btn.dataset.cmdPos);
+    if (pos !== cmdSelectedIdx) updateCmdSelection(pos, false);
+  });
+  cmdResults.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cmd-pos]");
+    if (!btn) return;
+    cmdSelectedIdx = Number(btn.dataset.cmdPos);
+    runSelectedCmd();
   });
 
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      if (cmdModal.classList.contains("open")) closeModal(cmdModal);
-      else openCmd("");
+      if (cmdModal.classList.contains("open")) {
+        closeModal(cmdModal);
+        if (cmdTriggerEl && typeof cmdTriggerEl.focus === "function") cmdTriggerEl.focus();
+      } else openCmd("");
+      return;
     }
     if (e.key === "Escape") {
       [lightboxModal, cmdModal, projectModal].forEach((m) => { if (m.classList.contains("open")) closeModal(m); });
-      closeSlidesDrawer();
+      closeSlidesDrawer(true);
+      return;
     }
     const inEditable = e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName);
+    const modalOpen = Boolean(document.querySelector(".modal-backdrop.open"));
     if (projectModal.classList.contains("open") && currentModalIdx >= 0) {
       if (e.key === "ArrowRight") openProjectModal(FLAGSHIP_PROJECTS[(currentModalIdx + 1) % FLAGSHIP_PROJECTS.length].id);
       if (e.key === "ArrowLeft") openProjectModal(FLAGSHIP_PROJECTS[(currentModalIdx - 1 + FLAGSHIP_PROJECTS.length) % FLAGSHIP_PROJECTS.length].id);
-    } else if (!inEditable && !document.querySelector(".modal-backdrop.open")) {
+    } else if (!inEditable && !modalOpen && !e.ctrlKey && !e.metaKey && !e.altKey) {
       if (e.key === "ArrowRight") stepSlide(1);
-      if (e.key === "ArrowLeft") stepSlide(-1);
+      else if (e.key === "ArrowLeft") stepSlide(-1);
+      else if (/^[1-7]$/.test(e.key)) {
+        const target = VALID_PAGES[Number(e.key) - 1];
+        if (target) navigateTo(target, true);
+      }
     }
   });
 
@@ -1561,11 +1666,11 @@
      ------------------------------------------------------------------------ */
   const slidesDrawer = document.getElementById("slidesDrawer");
   document.getElementById("slidesToggle").addEventListener("click", () => {
-    if (slidesDrawer.classList.contains("open")) closeSlidesDrawer();
+    if (slidesDrawer.classList.contains("open")) closeSlidesDrawer(true);
     else openSlidesDrawer();
   });
-  document.getElementById("slidesClose").addEventListener("click", closeSlidesDrawer);
-  slidesDrawer.addEventListener("click", (e) => { if (e.target === slidesDrawer) closeSlidesDrawer(); });
+  document.getElementById("slidesClose").addEventListener("click", () => closeSlidesDrawer(true));
+  slidesDrawer.addEventListener("click", (e) => { if (e.target === slidesDrawer) closeSlidesDrawer(true); });
 
   document.getElementById("prevSlideBtn").addEventListener("click", () => stepSlide(-1));
   document.getElementById("nextSlideBtn").addEventListener("click", () => stepSlide(1));
@@ -1610,16 +1715,21 @@
   document.querySelectorAll("[data-count]").forEach((el) => countObserver.observe(el));
 
   /* ------------------------------------------------------------------------
-     17. INTERACTIVE NEURAL CONSTELLATION CANVAS
+     17. INTERACTIVE NEURAL CONSTELLATION CANVAS (HiDPI + Auto-Pause)
      ------------------------------------------------------------------------ */
   const canvas = document.getElementById("neuralCanvas");
   if (canvas && !prefersReduced) {
     const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, pts = [];
+    let w = 0, h = 0, pts = [], rafId = null;
     const mouse = { x: -999, y: -999 };
     function resize() {
-      w = canvas.width = canvas.offsetWidth;
-      h = canvas.height = canvas.offsetHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.offsetWidth;
+      h = canvas.offsetHeight;
+      if (!w || !h) return;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.min(58, Math.max(24, Math.floor((w * h) / 22000)));
       pts = Array.from({ length: count }, () => ({
         x: Math.random() * w, y: Math.random() * h,
@@ -1633,6 +1743,7 @@
     });
     canvas.parentElement.addEventListener("mouseleave", () => { mouse.x = -999; mouse.y = -999; });
     function frame() {
+      if (currentPage !== "home" || document.hidden) { rafId = null; return; }
       ctx.clearRect(0, 0, w, h);
       const isLight = root.getAttribute("data-theme") === "light";
       const dotColor = isLight ? "rgba(5, 150, 105, 0.5)" : "rgba(16, 240, 160, 0.58)";
@@ -1660,10 +1771,17 @@
         ctx.fillStyle = dotColor;
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
       }
-      requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame);
     }
+    startNeuralLoop = () => {
+      if (rafId === null && currentPage === "home" && !document.hidden) {
+        resize();
+        rafId = requestAnimationFrame(frame);
+      }
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) startNeuralLoop(); });
     resize();
-    window.addEventListener("resize", resize);
-    requestAnimationFrame(frame);
+    window.addEventListener("resize", () => { if (currentPage === "home") resize(); });
+    if (currentPage === "home") rafId = requestAnimationFrame(frame);
   }
 })();

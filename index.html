@@ -5,16 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Siddhesh Mange — Data Science, ML &amp; AI Engineer Portfolio</title>
   <meta name="description" content="Multi-page interactive portfolio of Siddhesh Mange — Final-year B.Sc. Data Science & AI student (CGPA 9.36/10) with dedicated views for Projects, ML Playground, Skills, Academic, GitHub, and Contact.">
-  <meta property="og:title" content="Siddhesh Mange — Data Science & AI Portfolio">
-  <meta property="og:description" content="Explore dedicated pages for live ML apps, interactive ML playground, skills, academic credentials, GitHub explorer, and direct contact.">
+  <meta property="og:title" content="Siddhesh Mange — Data Science &amp; AI Portfolio">
+  <meta property="og:description" content="Explore dedicated slides for live ML apps, interactive ML playground, skills, academic credentials, GitHub explorer, and direct contact.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhesh45687.github.io/">
+  <meta property="og:image" content="https://siddhesh45687.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Siddhesh Mange — Data Science, ML & AI Engineer Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Siddhesh Mange — Data Science &amp; AI Portfolio">
+  <meta name="twitter:description" content="7-slide interactive portfolio with live Streamlit ML apps, ML Playground, skills matrix, academic credentials, and live GitHub explorer.">
+  <meta name="twitter:image" content="https://siddhesh45687.github.io/assets/og-card.png">
+  <meta name="theme-color" content="#05070b" id="themeColorMeta">
+  <link rel="canonical" href="https://siddhesh45687.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Siddhesh Mange",
+    "url": "https://siddhesh45687.github.io/",
+    "image": "https://siddhesh45687.github.io/assets/avatar.jpg",
+    "email": "mailto:siddheshmange4@gmail.com",
+    "jobTitle": "Data Science & AI Engineer",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Ramniranjan Jhunjhunwala College, University of Mumbai"
+    },
+    "sameAs": [
+      "https://github.com/Siddhesh45687",
+      "https://www.linkedin.com/in/siddheshmange/",
+      "https://leetcode.com/u/Siddhesh6383/"
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310f0a0'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305070b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-size='24' font-weight='800' fill='%2310f0a0'%3ESM%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
+  <a class="skip-link" href="#appPages">Skip to content</a>
   <!-- Ambient Studio Aurora Backdrop -->
   <div class="aurora-bg" aria-hidden="true">
     <div class="aurora-orb one"></div>
@@ -59,6 +91,15 @@
         </button>
       </div>
     </div>
+    <div class="slide-progress-rail" id="slideProgressBar" role="navigation" aria-label="Slide progress">
+      <button class="slide-progress-seg active" type="button" data-route="home" title="01 Home" aria-label="Go to slide 1: Home"></button>
+      <button class="slide-progress-seg" type="button" data-route="projects" title="02 Projects" aria-label="Go to slide 2: Projects"></button>
+      <button class="slide-progress-seg" type="button" data-route="playground" title="03 ML Playground" aria-label="Go to slide 3: ML Playground"></button>
+      <button class="slide-progress-seg" type="button" data-route="skills" title="04 Skills" aria-label="Go to slide 4: Skills"></button>
+      <button class="slide-progress-seg" type="button" data-route="academic" title="05 Academic" aria-label="Go to slide 5: Academic"></button>
+      <button class="slide-progress-seg" type="button" data-route="github" title="06 GitHub" aria-label="Go to slide 6: GitHub"></button>
+      <button class="slide-progress-seg" type="button" data-route="contact" title="07 Contact" aria-label="Go to slide 7: Contact"></button>
+    </div>
   </header>
 
   <!-- RIGHT-TOP SLIDE-OUT MENU DRAWER -->
@@ -73,33 +114,40 @@
       </div>
 
       <div class="slides-list" id="slidesList">
-        <a class="slide-item active" href="#/home" data-route="home">
+        <a class="slide-item active" href="#/home" data-route="home" aria-current="page">
           <span class="slide-num">01</span>
           <span class="slide-item-info"><strong>Home &amp; Live Apps</strong><span>Hero, terminal &amp; slide directory</span></span>
+          <kbd class="slide-kbd">1</kbd>
         </a>
         <a class="slide-item" href="#/projects" data-route="projects">
           <span class="slide-num">02</span>
           <span class="slide-item-info"><strong>Projects &amp; Resume Lab</strong><span>6 case studies, +3 GitHub &amp; screenshots</span></span>
+          <kbd class="slide-kbd">2</kbd>
         </a>
         <a class="slide-item" href="#/playground" data-route="playground">
           <span class="slide-num">03</span>
           <span class="slide-item-info"><strong>ML Playground</strong><span>Confusion matrix, EV gauge &amp; LSTM lab</span></span>
+          <kbd class="slide-kbd">3</kbd>
         </a>
         <a class="slide-item" href="#/skills" data-route="skills">
           <span class="slide-num">04</span>
           <span class="slide-item-info"><strong>Skills &amp; Workflow</strong><span>30 interactive skills &amp; 7-stage pipeline</span></span>
+          <kbd class="slide-kbd">4</kbd>
         </a>
         <a class="slide-item" href="#/academic" data-route="academic">
           <span class="slide-num">05</span>
           <span class="slide-item-info"><strong>Academic &amp; Certs</strong><span>B.Sc. DS &amp; AI (9.36), experience &amp; 5 certs</span></span>
+          <kbd class="slide-kbd">5</kbd>
         </a>
         <a class="slide-item" href="#/github" data-route="github">
           <span class="slide-num">06</span>
           <span class="slide-item-info"><strong>Live GitHub Explorer</strong><span>23+ synced repos, language chart &amp; heatmap</span></span>
+          <kbd class="slide-kbd">6</kbd>
         </a>
         <a class="slide-item" href="#/contact" data-route="contact">
           <span class="slide-num">07</span>
           <span class="slide-item-info"><strong>Contact &amp; Connect</strong><span>Email, phone, vCard &amp; message form</span></span>
+          <kbd class="slide-kbd">7</kbd>
         </a>
       </div>
 
@@ -114,7 +162,7 @@
           <a class="btn btn-sm" href="resume.html" target="_blank" rel="noopener noreferrer">Original CV</a>
           <a class="btn btn-sm btn-ghost" href="assets/Siddhesh_Mange_Resume.pdf" download="Siddhesh_Mange_Resume.pdf">PDF</a>
         </div>
-        <div class="slides-kbd-hint">Use ← / → arrow keys to flip slides &bull; Esc closes</div>
+        <div class="slides-kbd-hint">← / → flip &bull; 1–7 jump &bull; Ctrl K search &bull; Esc close</div>
       </div>
     </div>
   </div>
@@ -194,17 +242,17 @@
                   <div class="hero-card-role">Data Science &amp; AI Engineer</div>
                   <div class="hero-card-loc">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    Mumbai / Thane, India &bull; 2024–2027
+                    Mumbai, India &bull; <span id="istClock">IST</span>
                   </div>
                 </div>
               </div>
-              <span class="badge badge-mint">Multi-Page</span>
+              <span class="badge badge-mint">2024–27</span>
             </div>
 
             <div class="card-tabs" role="tablist" aria-label="Profile card views">
-              <button class="card-tab active" type="button" data-card-tab="live">Live Apps</button>
-              <button class="card-tab" type="button" data-card-tab="terminal">&gt;_ Terminal</button>
-              <button class="card-tab" type="button" data-card-tab="stats">Snapshot</button>
+              <button class="card-tab active" type="button" role="tab" aria-selected="true" data-card-tab="live">Live Apps</button>
+              <button class="card-tab" type="button" role="tab" aria-selected="false" data-card-tab="terminal">&gt;_ Terminal</button>
+              <button class="card-tab" type="button" role="tab" aria-selected="false" data-card-tab="stats">Snapshot</button>
             </div>
 
             <div class="card-pane active" data-card-pane="live">
@@ -332,41 +380,51 @@
           </div>
           <div class="directory-grid">
             <a class="dir-card spotlight" href="#/projects" data-route="projects">
-              <div class="dir-card-top"><div class="bento-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div><span class="badge badge-mint">6 + Lab</span></div>
+              <div class="dir-card-top"><div class="bento-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div><span class="dir-top-meta"><span class="dir-num">02</span><span class="badge badge-mint">6 + Lab</span></span></div>
               <h3>Projects &amp; Resume Lab</h3>
               <p>3 resume projects + 3 GitHub additions, live Streamlit apps, real screenshots &amp; ATS bullet copier.</p>
               <span class="dir-arrow">Open Projects Page →</span>
             </a>
             <a class="dir-card spotlight" href="#/playground" data-route="playground">
-              <div class="dir-card-top"><div class="bento-icon cyan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div><span class="badge badge-cyan">3 Labs</span></div>
+              <div class="dir-card-top"><div class="bento-icon cyan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div><span class="dir-top-meta"><span class="dir-num">03</span><span class="badge badge-cyan">3 Labs</span></span></div>
               <h3>Interactive ML Playground</h3>
               <p>AeroPredict holdout matrix, EV battery telemetry risk gauge, and LSTM sequence stepper.</p>
               <span class="dir-arrow">Open Playground Page →</span>
             </a>
             <a class="dir-card spotlight" href="#/skills" data-route="skills">
-              <div class="dir-card-top"><div class="bento-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span class="badge badge-amber">30 Skills</span></div>
+              <div class="dir-card-top"><div class="bento-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span class="dir-top-meta"><span class="dir-num">04</span><span class="badge badge-amber">30 Skills</span></span></div>
               <h3>Skills &amp; ML Workflow</h3>
               <p>Interactive skill matrix (click any skill to filter projects) + 7-stage end-to-end delivery pipeline.</p>
               <span class="dir-arrow">Open Skills Page →</span>
             </a>
             <a class="dir-card spotlight" href="#/academic" data-route="academic">
-              <div class="dir-card-top"><div class="bento-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><span class="badge badge-mint">9.36 CGPA</span></div>
+              <div class="dir-card-top"><div class="bento-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><span class="dir-top-meta"><span class="dir-num">05</span><span class="badge badge-mint">9.36 CGPA</span></span></div>
               <h3>Academic &amp; Credentials</h3>
               <p>B.Sc. DS &amp; AI degree, Enfuse Solutions experience, 5 certifications &amp; printable resumes.</p>
               <span class="dir-arrow">Open Academic Page →</span>
             </a>
             <a class="dir-card spotlight" href="#/github" data-route="github">
-              <div class="dir-card-top"><div class="bento-icon cyan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div><span class="badge badge-cyan">Live Sync</span></div>
+              <div class="dir-card-top"><div class="bento-icon cyan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div><span class="dir-top-meta"><span class="dir-num">06</span><span class="badge badge-cyan">Live Sync</span></span></div>
               <h3>Live GitHub Explorer</h3>
               <p>All public repositories synced live with language chart, contribution heatmap, search &amp; sort.</p>
               <span class="dir-arrow">Open GitHub Page →</span>
             </a>
             <a class="dir-card spotlight" href="#/contact" data-route="contact">
-              <div class="dir-card-top"><div class="bento-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></div><span class="badge badge-mint">Open</span></div>
+              <div class="dir-card-top"><div class="bento-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></div><span class="dir-top-meta"><span class="dir-num">07</span><span class="badge badge-mint">Open</span></span></div>
               <h3>Contact &amp; Quick Connect</h3>
               <p>Email, phone, LinkedIn, vCard (.vcf) download, share link, and direct message composer.</p>
               <span class="dir-arrow">Open Contact Page →</span>
             </a>
+          </div>
+          <div class="home-deck-cta spotlight">
+            <div class="home-deck-meta">
+              <span class="page-pager-label">Slide 01 of 07 &bull; Home</span>
+              <span class="home-deck-hint">Flip with <kbd class="slide-kbd">←</kbd> <kbd class="slide-kbd">→</kbd> or press <kbd class="slide-kbd">1</kbd>–<kbd class="slide-kbd">7</kbd> anytime</span>
+            </div>
+            <div class="home-deck-actions">
+              <a class="btn btn-sm" href="resume-enhanced.html" target="_blank" rel="noopener noreferrer">Enhanced ATS Resume ↗</a>
+              <a class="btn btn-primary btn-sm" href="#/projects" data-route="projects">Next: Projects →</a>
+            </div>
           </div>
         </div>
       </section>
@@ -391,9 +449,9 @@
           </div>
 
           <div class="subtab-bar" role="tablist" aria-label="Projects view tabs">
-            <button class="subtab-btn active" type="button" data-proj-tab="flagship">Flagship Case Studies (6)</button>
-            <button class="subtab-btn" type="button" data-proj-tab="resume-lab">Resume Lab (+3 GitHub)</button>
-            <button class="subtab-btn" type="button" data-proj-tab="screenshots">More Screenshots (3)</button>
+            <button class="subtab-btn active" type="button" role="tab" aria-selected="true" data-proj-tab="flagship">Flagship Case Studies (6)</button>
+            <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-proj-tab="resume-lab">Resume Lab (+3 GitHub)</button>
+            <button class="subtab-btn" type="button" role="tab" aria-selected="false" data-proj-tab="screenshots">More Screenshots (3)</button>
           </div>
 
           <!-- Sub-pane 1: Flagship Case Studies -->
@@ -438,10 +496,10 @@
 
             <div class="lab-grid" id="resumeLabGrid"></div>
 
-            <div class="audit-callout">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div class="audit-callout verified">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               <div>
-                <strong>Live Link Audit Fix:</strong> Your <code>stroke-risk-prediction</code> GitHub repo's homepage field points to <code>stroke-risk-prediction-three.vercel.app</code> (<strong>HTTP 404</strong>). This portfolio points to your working Streamlit deployment (<strong>HTTP 200</strong>) instead.
+                <strong>Live Link Audit Verified:</strong> All 4 deployed app URLs and GitHub repository homepages — including <code>stroke-risk-prediction</code> (updated from a legacy 404 Vercel link to Streamlit) — respond with <strong>HTTP 200</strong>.
               </div>
             </div>
           </div>
@@ -524,9 +582,9 @@
 
           <div class="pg-shell">
             <div class="pg-tabs" role="tablist" aria-label="Interactive ML Playground tabs">
-              <button class="pg-tab active" type="button" data-pg-tab="aero">✈ AeroPredict Confusion &amp; Tier Lab</button>
-              <button class="pg-tab" type="button" data-pg-tab="ev">⚡ EV Risk Scenario Explorer</button>
-              <button class="pg-tab" type="button" data-pg-tab="lstm">🧠 LSTM Sequence Stepper</button>
+              <button class="pg-tab active" type="button" role="tab" aria-selected="true" data-pg-tab="aero">✈ AeroPredict Confusion &amp; Tier Lab</button>
+              <button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="ev">⚡ EV Risk Scenario Explorer</button>
+              <button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="lstm">🧠 LSTM Sequence Stepper</button>
             </div>
 
             <!-- Lab 1 -->
@@ -1096,6 +1154,6 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>
