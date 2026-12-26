@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siddhesh Mange — Enhanced ATS Resume (+3 GitHub Projects)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b0f17;
+      color: #18202c;
+      line-height: 1.34;
+      -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 18px auto 12px;
+      background: #131924;
+      color: #f1f5f9;
+      border: 1px solid rgba(16,240,160,0.28);
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-left strong { font-size: 13.5px; display: block; color: #10f0a0; }
+    .toolbar-left span { font-size: 12px; color: #cbd5e1; }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #1e293b;
+      color: #f8fafc;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary {
+      background: #10f0a0;
+      color: #052e16;
+      border-color: #10f0a0;
+    }
+    .btn-primary:hover { background: #34f5b0; }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 36px;
+      background: #ffffff;
+      padding: 12mm 14mm 11mm;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      border-radius: 4px;
+    }
+    header {
+      text-align: center;
+      border-bottom: 1.8px solid #0f172a;
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+    }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: 0.7px; color: #0f172a; }
+    .subtitle { font-size: 11.2px; font-weight: 700; color: #059669; margin-top: 2px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .contact {
+      margin-top: 5px;
+      font-size: 10.4px;
+      color: #334155;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 3px 9px;
+    }
+    .contact a { color: #0f172a; text-decoration: none; font-weight: 600; }
+    .contact a:hover { color: #059669; text-decoration: underline; }
+    section { margin-bottom: 8.5px; }
+    h2 {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #0f172a;
+      border-bottom: 1.3px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .summary { font-size: 10.3px; color: #334155; line-height: 1.38; text-align: justify; }
+    .item { margin-bottom: 6px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 1.5px; }
+    .item-title { font-size: 10.9px; font-weight: 700; color: #0f172a; }
+    .tag-new {
+      display: inline-block;
+      font-size: 8px;
+      font-weight: 800;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 0 5px;
+      border-radius: 3px;
+      margin-left: 5px;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 8.4px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 0 5px;
+      border-radius: 3px;
+      text-decoration: none;
+      text-transform: uppercase;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .pill.gh { color: #334155; background: #f1f5f9; border-color: #cbd5e1; }
+    .meta { font-size: 9.6px; font-weight: 600; color: #475569; white-space: nowrap; }
+    ul { list-style: none; padding-left: 0; }
+    li {
+      position: relative;
+      padding-left: 11px;
+      font-size: 10px;
+      color: #334155;
+      line-height: 1.34;
+      margin-bottom: 1.5px;
+    }
+    li::before { content: "•"; position: absolute; left: 1px; color: #059669; font-weight: 800; }
+    .skill-row { font-size: 10px; line-height: 1.35; margin-bottom: 2px; display: flex; gap: 8px; }
+    .skill-row strong { min-width: 148px; color: #0f172a; }
+    .skill-row span { color: #334155; }
+    .edu-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.4px; }
+    .cgpa {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 9.3px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 0 6px;
+      border-radius: 99px;
+    }
+    .certs-inline { font-size: 10px; color: #334155; line-height: 1.38; }
+    @media (max-width: 820px) {
+      .toolbar, .page { width: 96%; min-height: auto; padding: 18px; }
+      .skill-row { flex-direction: column; gap: 0; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 10mm; }
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .page { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+      .tag-new { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <strong>Enhanced 1-Page ATS Resume — Includes 3 Verified GitHub Projects</strong>
+      <span>Added: LangGraph AI &amp; RAG Chatbot, AeroPredict AI (150K flights), and FastAPI &amp; Pydantic ML Serving</span>
+    </div>
+    <div class="toolbar-actions">
+      <a class="btn" href="index.html">← Portfolio</a>
+      <a class="btn" href="resume.html">Original Resume</a>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>SIDDHESH MANGE</h1>
+      <div class="subtitle">Data Science &amp; AI/ML Engineer &bull; Final-Year B.Sc. DS &amp; AI</div>
+      <div class="contact">
+        <span>Mumbai, India</span>
+        <span>|</span>
+        <a href="mailto:siddheshmange4@gmail.com">siddheshmange4@gmail.com</a>
+        <span>|</span>
+        <a href="tel:+919137863373">+91 9137863373</a>
+        <span>|</span>
+        <a href="https://www.linkedin.com/in/siddheshmange/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span>|</span>
+        <a href="https://github.com/Siddhesh45687" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>|</span>
+        <a href="https://leetcode.com/u/Siddhesh6383/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <span>|</span>
+        <a href="https://siddhesh45687.github.io/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p class="summary">
+        Final-year B.Sc. Data Science and Artificial Intelligence student (<strong>CGPA: 9.36/10.0</strong>) with hands-on experience delivering end-to-end machine learning, MLOps, NLP, and agentic Generative AI applications. Proficient in Python, SQL, Scikit-learn, XGBoost, LightGBM, TensorFlow/Keras, LangGraph, FAISS, FastAPI, Pydantic v2, Streamlit, and Power BI. Experienced across the full lifecycle — leakage-safe preprocessing, SMOTE class balancing, Optuna tuning, SHAP explainability, SQLite persistence, and live cloud deployment.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skill-row"><strong>Languages &amp; Data:</strong><span>Python, SQL, R, Pandas, NumPy, Statistics, EDA, Data Cleaning, Feature Engineering, SQLite</span></div>
+      <div class="skill-row"><strong>ML &amp; Explainability:</strong><span>Scikit-learn, XGBoost, LightGBM, Optuna, SHAP, TensorFlow/Keras, LSTM, SMOTE, Joblib, PSI/KS Drift</span></div>
+      <div class="skill-row"><strong>GenAI, Agents &amp; NLP:</strong><span>LangGraph, LangChain, Google Gemini API, RAG, FAISS Embeddings, LangSmith, Tool Calling, Tokenization</span></div>
+      <div class="skill-row"><strong>Deployment &amp; Tools:</strong><span>FastAPI, Pydantic v2, Streamlit, Docker, Power BI, Git, GitHub, Jupyter Notebook, VS Code, Excel</span></div>
+    </section>
+
+    <section>
+      <h2>Key Projects (Resume + 3 Top GitHub Additions)</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">
+            LangGraph Multi-Utility, Voice &amp; Persistent RAG AI Chatbot
+            <span class="tag-new">Added from GitHub</span>
+            <a class="pill" href="https://langgraph-ai-chatbot-siddhesh.streamlit.app/" target="_blank" rel="noopener noreferrer">Live App</a>
+            <a class="pill gh" href="https://github.com/Siddhesh45687/LangGraph_AI_Chatbot" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <span class="meta">LangGraph · Gemini · FAISS</span>
+        </div>
+        <ul>
+          <li>Architected a cyclic LangGraph <code>StateGraph</code> agent powered by <code>gemini-2.5-flash</code> integrating 4 autonomous tools (PDF RAG search, DuckDuckGo web search, Alpha Vantage stock quotes, and arithmetic calculator) with LangSmith tracing.</li>
+          <li>Implemented per-thread disk-persisted PDF RAG using <code>gemini-embedding-001</code> and FAISS (with NumPy cosine-similarity fallback), SQLite-backed named conversation history, and browser voice commands with spoken WAV replies in a live Streamlit app.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">
+            AeroPredict AI — Indian Flight Delay Prediction &amp; MLOps Platform
+            <span class="tag-new">Added from GitHub</span>
+            <a class="pill gh" href="https://github.com/Siddhesh45687/Airflight_delayed_predictior" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <span class="meta">LightGBM · Optuna · SHAP</span>
+        </div>
+        <ul>
+          <li>Engineered a leakage-safe ML pipeline on <strong>150,000 flights (2023–2025)</strong> benchmarking 6 models (Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, XGBoost, LightGBM + Optuna) across 5-fold Stratified CV, 24K stratified holdout, and 30K chronological temporal holdout.</li>
+          <li>Achieved <strong>0.8669 temporal ROC-AUC</strong>, <strong>0.9596 PR-AUC</strong>, <strong>0.8600 Balanced Accuracy</strong>, <strong>0.7704 MCC</strong>, and <strong>0.0432 Brier Score</strong>; built SHAP explainability, PSI/KS drift monitoring, SQLite logging, and a 10-page Streamlit operations control center.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">
+            EV Battery Failure Prediction System
+            <a class="pill" href="https://ev-battery-failure-predictor.streamlit.app/" target="_blank" rel="noopener noreferrer">Live App</a>
+            <a class="pill" href="https://siddhesh45687.github.io/EV_Battery_Failure_Prediction/" target="_blank" rel="noopener noreferrer">Dashboard</a>
+            <a class="pill gh" href="https://github.com/Siddhesh45687/EV_Battery_Failure_Prediction" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <span class="meta">XGBoost · SMOTE · Joblib</span>
+        </div>
+        <ul>
+          <li>Engineered features and applied SMOTE balancing while benchmarking 4 classifiers to achieve <strong>96.52% accuracy</strong>, <strong>0.9885 ROC-AUC</strong>, and <strong>0.83 failure-class F1-score</strong> with XGBoost serialized via Joblib.</li>
+          <li>Deployed both an interactive Streamlit failure-risk predictor and a live GitHub Pages analytics dashboard for vehicle and battery telemetry inputs.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">
+            FastAPI &amp; Pydantic v2 ML Serving Microservice
+            <span class="tag-new">Added from GitHub</span>
+            <a class="pill gh" href="https://github.com/Siddhesh45687/fastapi-pydantic-ml" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <span class="meta">FastAPI · Pydantic v2 · REST</span>
+        </div>
+        <ul>
+          <li>Built a modular FastAPI REST backend with Pydantic v2 schema engineering (<code>@field_validator</code>, <code>@model_validator</code>, <code>@computed_field</code>, nested models) and structured <code>HTTPException</code> error handling.</li>
+          <li>Delivered both a full patient management CRUD API (JSON persistence + computed BMI verdict) and a production-style Random Forest insurance premium prediction API integrated with a Streamlit client UI.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">
+            Stroke Health Prediction Using Machine Learning
+            <a class="pill" href="https://stroke-risk-prediction-fpaah3sljgcot99nxuy9wm.streamlit.app/" target="_blank" rel="noopener noreferrer">Live App</a>
+            <a class="pill gh" href="https://github.com/Siddhesh45687/stroke-risk-prediction" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <span class="meta">Pandas · SMOTE · Streamlit</span>
+        </div>
+        <ul>
+          <li>Developed an imbalanced clinical classification pipeline using median BMI imputation, SMOTE balancing, and risk-factor EDA across 5,110 patient records, reaching <strong>90.7% recall / F1-score</strong> on the stroke class and deploying on Streamlit Cloud.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">
+            Next Word Prediction Using LSTM | NLP &amp; Deep Learning
+            <a class="pill gh" href="https://github.com/Siddhesh45687/Text-Generator" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <span class="meta">TensorFlow/Keras · LSTM</span>
+        </div>
+        <ul>
+          <li>Converted raw text into padded token sequences and trained an Embedding–LSTM–Softmax neural network in TensorFlow/Keras to sample context-aware text continuations from user-supplied seed phrases.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Additional Experience</h2>
+      <div class="item">
+        <div class="item-head">
+          <div class="item-title">Proctor | Enfuse Solutions</div>
+          <span class="meta">Mumbai, India</span>
+        </div>
+        <ul>
+          <li>Maintained strict exam integrity across supervised sessions via candidate ID verification, seating coordination, anomaly monitoring, and structured irregularity reporting per institutional protocols.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-row">
+        <div>
+          <strong>Ramniranjan Jhunjhunwala College</strong> &mdash; B.Sc. in Data Science &amp; Artificial Intelligence
+          <span class="cgpa">CGPA: 9.36 / 10.0</span>
+        </div>
+        <span class="meta">2024 – 2027</span>
+      </div>
+    </section>
+
+    <section style="margin-bottom:0;">
+      <h2>Certifications</h2>
+      <div class="certs-inline">
+        <strong>Python Machine Learning Bootcamp</strong> &bull; <strong>30 Days SQL Micro Course</strong> &bull; <strong>Data Science Job Simulation</strong> &bull; <strong>FastAPI For Machine Learning</strong> &bull; <strong>Data Analytics &amp; Business Intelligence</strong>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="AeroPredict AI flight corridor network visual">
+  <defs>
+    <radialGradient id="aGlow" cx="52%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="48%" stop-color="#10f0a0" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#080c13" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="aGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#ffffff" stroke-opacity="0.042" stroke-width="1"/>
+    </pattern>
+    <filter id="aBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#090d14"/>
+  <rect width="1280" height="720" fill="url(#aGrid)"/>
+  <rect width="1280" height="720" fill="url(#aGlow)"/>
+  <!-- Radar sweep arcs centered on India hub -->
+  <g transform="translate(640,370)" fill="none">
+    <circle r="110" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.2"/>
+    <circle r="215" stroke="#10f0a0" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="6 8"/>
+    <circle r="325" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1.2"/>
+    <line x1="-360" y1="0" x2="360" y2="0" stroke="#ffffff" stroke-opacity="0.05"/>
+    <line x1="0" y1="-310" x2="0" y2="310" stroke="#ffffff" stroke-opacity="0.05"/>
+  </g>
+  <!-- Flight corridor great-circle arcs -->
+  <g fill="none" stroke-linecap="round" filter="url(#aBlur)">
+    <path d="M 420 420 Q 510 210 660 225" stroke="#10f0a0" stroke-width="2.4" opacity="0.85"/>
+    <path d="M 660 225 Q 820 215 910 355" stroke="#38bdf8" stroke-width="2.2" opacity="0.8"/>
+    <path d="M 420 420 Q 640 430 910 355" stroke="#38bdf8" stroke-width="1.8" opacity="0.55" stroke-dasharray="6 6"/>
+    <path d="M 420 420 Q 540 520 650 545" stroke="#10f0a0" stroke-width="2" opacity="0.72"/>
+    <path d="M 660 225 Q 585 380 650 545" stroke="#f59e0b" stroke-width="2.4" opacity="0.85"/>
+    <path d="M 650 545 Q 820 495 910 355" stroke="#10f0a0" stroke-width="1.9" opacity="0.7"/>
+    <path d="M 300 280 Q 480 185 660 225" stroke="#38bdf8" stroke-width="1.4" opacity="0.48"/>
+    <path d="M 660 225 Q 760 130 960 205" stroke="#10f0a0" stroke-width="1.5" opacity="0.5"/>
+    <path d="M 420 420 Q 320 510 235 455" stroke="#f59e0b" stroke-width="1.6" opacity="0.55"/>
+    <path d="M 910 355 Q 995 440 1045 390" stroke="#38bdf8" stroke-width="1.4" opacity="0.45"/>
+  </g>
+  <!-- Airport Hub Nodes -->
+  <g filter="url(#aBlur)">
+    <!-- DEL -->
+    <circle cx="660" cy="225" r="14" fill="#10f0a0" fill-opacity="0.16" stroke="#10f0a0" stroke-width="2"/>
+    <circle cx="660" cy="225" r="5" fill="#10f0a0"/>
+    <!-- BOM -->
+    <circle cx="420" cy="420" r="16" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="420" cy="420" r="5.5" fill="#38bdf8"/>
+    <!-- CCU -->
+    <circle cx="910" cy="355" r="12" fill="#10f0a0" fill-opacity="0.16" stroke="#10f0a0" stroke-width="1.8"/>
+    <circle cx="910" cy="355" r="4.5" fill="#10f0a0"/>
+    <!-- BLR / MAA -->
+    <circle cx="650" cy="545" r="13" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="650" cy="545" r="5" fill="#fbbf24"/>
+    <!-- Secondary nodes -->
+    <circle cx="300" cy="280" r="4.5" fill="#38bdf8" opacity="0.75"/>
+    <circle cx="960" cy="205" r="4.5" fill="#10f0a0" opacity="0.75"/>
+    <circle cx="235" cy="455" r="4" fill="#f59e0b" opacity="0.7"/>
+    <circle cx="1045" cy="390" r="4" fill="#38bdf8" opacity="0.7"/>
+  </g>
+  <!-- Dark glass telemetry overlay cards -->
+  <rect x="86" y="108" width="196" height="92" rx="14" fill="#0d131d" fill-opacity="0.86" stroke="#10f0a0" stroke-opacity="0.3" stroke-width="1.4"/>
+  <rect x="108" y="130" width="70" height="7" rx="3.5" fill="#10f0a0" opacity="0.85"/>
+  <rect x="108" y="150" width="150" height="6" rx="3" fill="#1e293b"/>
+  <rect x="108" y="150" width="128" height="6" rx="3" fill="#10f0a0" opacity="0.82"/>
+  <rect x="108" y="168" width="150" height="6" rx="3" fill="#1e293b"/>
+  <rect x="108" y="168" width="104" height="6" rx="3" fill="#38bdf8" opacity="0.82"/>
+  <rect x="996" y="518" width="196" height="96" rx="14" fill="#0d131d" fill-opacity="0.86" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.4"/>
+  <path d="M1018 590 L1046 574 L1072 580 L1100 548 L1128 558 L1156 538 L1170 544" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1100" cy="548" r="4" fill="#10f0a0" filter="url(#aBlur)"/>
+  <circle cx="1156" cy="538" r="4" fill="#f59e0b" filter="url(#aBlur)"/>
+</svg>

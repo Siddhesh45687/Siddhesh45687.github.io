@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Next Word Prediction LSTM sequence neural network visual">
+  <defs>
+    <radialGradient id="lGlow" cx="52%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10f0a0" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080c13" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lDots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#ffffff" fill-opacity="0.075"/>
+    </pattern>
+    <linearGradient id="lBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10f0a0"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="lBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#090d14"/>
+  <rect width="1280" height="720" fill="url(#lDots)"/>
+  <rect width="1280" height="720" fill="url(#lGlow)"/>
+  <!-- Flow connectors -->
+  <g fill="none" stroke-width="2" filter="url(#lBlur)">
+    <path d="M292,240 C360,240 360,360 440,360" stroke="#10f0a0" opacity="0.65"/>
+    <path d="M292,360 L440,360" stroke="#10f0a0" opacity="0.88"/>
+    <path d="M292,480 C360,480 360,360 440,360" stroke="#38bdf8" opacity="0.65"/>
+    <path d="M600,360 L720,360" stroke="url(#lBar)" stroke-width="3" opacity="0.9"/>
+    <path d="M840,360 C910,360 910,210 970,210" stroke="#10f0a0" opacity="0.72"/>
+    <path d="M840,360 C910,360 910,285 970,285" stroke="#38bdf8" opacity="0.58"/>
+    <path d="M840,360 L970,360" stroke="#10f0a0" opacity="0.95" stroke-width="2.8"/>
+    <path d="M840,360 C910,360 910,435 970,435" stroke="#38bdf8" opacity="0.46"/>
+    <path d="M840,360 C910,360 910,510 970,510" stroke="#ffffff" opacity="0.2"/>
+  </g>
+  <!-- Left: Input Token Blocks -->
+  <g>
+    <rect x="112" y="206" width="180" height="68" rx="14" fill="#101622" stroke="#10f0a0" stroke-opacity="0.38" stroke-width="1.5"/>
+    <rect x="136" y="236" width="96" height="8" rx="4" fill="#10f0a0" opacity="0.75"/>
+    <circle cx="264" cy="240" r="6" fill="#10f0a0"/>
+    <rect x="112" y="326" width="180" height="68" rx="14" fill="#101622" stroke="#10f0a0" stroke-opacity="0.62" stroke-width="1.8"/>
+    <rect x="136" y="356" width="112" height="8" rx="4" fill="#10f0a0" opacity="0.95"/>
+    <circle cx="264" cy="360" r="6" fill="#38bdf8"/>
+    <rect x="112" y="446" width="180" height="68" rx="14" fill="#101622" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.5"/>
+    <rect x="136" y="476" width="84" height="8" rx="4" fill="#38bdf8" opacity="0.75"/>
+    <circle cx="264" cy="480" r="6" fill="#38bdf8"/>
+  </g>
+  <!-- Center: Embedding + LSTM Memory Cell Core -->
+  <rect x="440" y="246" width="160" height="228" rx="22" fill="#0f1724" stroke="#10f0a0" stroke-opacity="0.52" stroke-width="1.8"/>
+  <g transform="translate(520,360)" filter="url(#lBlur)">
+    <rect x="-48" y="-76" width="96" height="22" rx="11" fill="#10f0a0" fill-opacity="0.16" stroke="#10f0a0" stroke-width="1.4"/>
+    <circle cx="-24" cy="-12" r="14" fill="#0c2628" stroke="#10f0a0" stroke-width="2"/>
+    <circle cx="24" cy="-12" r="14" fill="#0c2233" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M-24,2 L24,2" stroke="#10f0a0" stroke-width="1.6"/>
+    <rect x="-48" y="38" width="96" height="22" rx="11" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="1.4"/>
+  </g>
+  <!-- Recurrent Loop Arc -->
+  <path d="M565,246 C625,148 415,148 475,246" fill="none" stroke="#10f0a0" stroke-width="2" stroke-dasharray="6 6" opacity="0.65" filter="url(#lBlur)"/>
+  <!-- Dense Softmax Gate -->
+  <rect x="720" y="294" width="120" height="132" rx="18" fill="#101826" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.8"/>
+  <g fill="#38bdf8" opacity="0.88">
+    <circle cx="755" cy="330" r="6"/>
+    <circle cx="755" cy="360" r="6" fill="#10f0a0"/>
+    <circle cx="755" cy="390" r="6"/>
+    <circle cx="805" cy="345" r="6" fill="#10f0a0"/>
+    <circle cx="805" cy="375" r="6"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2">
+    <line x1="755" y1="330" x2="805" y2="345"/>
+    <line x1="755" y1="360" x2="805" y2="345"/>
+    <line x1="755" y1="360" x2="805" y2="375"/>
+    <line x1="755" y1="390" x2="805" y2="375"/>
+  </g>
+  <!-- Right: Softmax Probability Distribution Bars -->
+  <g>
+    <rect x="970" y="196" width="198" height="28" rx="10" fill="#131b29"/>
+    <rect x="970" y="196" width="122" height="28" rx="10" fill="#38bdf8" opacity="0.55"/>
+    <rect x="970" y="271" width="198" height="28" rx="10" fill="#131b29"/>
+    <rect x="970" y="271" width="88" height="28" rx="10" fill="#38bdf8" opacity="0.4"/>
+    <!-- Highest Probability Winner Bar -->
+    <rect x="970" y="344" width="198" height="32" rx="12" fill="#131b29" stroke="#10f0a0" stroke-opacity="0.65" stroke-width="1.6"/>
+    <rect x="970" y="344" width="176" height="32" rx="12" fill="url(#lBar)" opacity="0.95" filter="url(#lBlur)"/>
+    <rect x="970" y="421" width="198" height="28" rx="10" fill="#131b29"/>
+    <rect x="970" y="421" width="54" height="28" rx="10" fill="#10f0a0" opacity="0.32"/>
+    <rect x="970" y="496" width="198" height="28" rx="10" fill="#131b29"/>
+    <rect x="970" y="496" width="28" height="28" rx="10" fill="#ffffff" opacity="0.18"/>
+  </g>
+</svg>

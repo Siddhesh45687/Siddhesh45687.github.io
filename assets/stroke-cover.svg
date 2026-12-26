@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Stroke Health Prediction medical AI visual">
+  <defs>
+    <radialGradient id="sGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="48%" stop-color="#10f0a0" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080c13" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.08"/>
+    </pattern>
+    <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10f0a0" stop-opacity="0.1"/>
+      <stop offset="28%" stop-color="#10f0a0"/>
+      <stop offset="56%" stop-color="#38bdf8"/>
+      <stop offset="85%" stop-color="#10f0a0"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1"/>
+    </linearGradient>
+    <filter id="sBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#090d14"/>
+  <rect width="1280" height="720" fill="url(#dots)"/>
+  <rect width="1280" height="720" fill="url(#sGlow)"/>
+  <!-- Concentric diagnostic rings -->
+  <g transform="translate(640,360)" fill="none">
+    <circle r="115" stroke="#10f0a0" stroke-opacity="0.22" stroke-width="1.4"/>
+    <circle r="185" stroke="#38bdf8" stroke-opacity="0.15" stroke-width="1.2" stroke-dasharray="8 8"/>
+    <circle r="260" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+    <circle r="335" stroke="#10f0a0" stroke-opacity="0.05" stroke-width="1"/>
+    <!-- Probability scatter dots -->
+    <circle cx="-210" cy="-95" r="5" fill="#10f0a0" opacity="0.65"/>
+    <circle cx="-175" cy="-145" r="4" fill="#10f0a0" opacity="0.45"/>
+    <circle cx="-240" cy="70" r="5" fill="#38bdf8" opacity="0.6"/>
+    <circle cx="-165" cy="115" r="3.5" fill="#38bdf8" opacity="0.5"/>
+    <circle cx="195" cy="-120" r="6" fill="#38bdf8" opacity="0.72" filter="url(#sBlur)"/>
+    <circle cx="245" cy="-70" r="4" fill="#10f0a0" opacity="0.6"/>
+    <circle cx="178" cy="108" r="5" fill="#10f0a0" opacity="0.68"/>
+    <circle cx="235" cy="140" r="3.5" fill="#38bdf8" opacity="0.45"/>
+  </g>
+  <!-- Dark glass central lens -->
+  <rect x="240" y="210" width="800" height="300" rx="22" fill="#0d131e" fill-opacity="0.74" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.5"/>
+  <!-- Fine horizontal reference lines inside card -->
+  <line x1="276" y1="275" x2="1004" y2="275" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <line x1="276" y1="360" x2="1004" y2="360" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+  <line x1="276" y1="445" x2="1004" y2="445" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <!-- ECG Pulse line transitioning to smooth classification sigmoid -->
+  <path d="M120,360 L345,360 L385,360 L410,330 L432,390 L466,245 L502,462 L538,315 L562,360 L645,360 C705,360 720,255 815,255 C900,255 960,255 1160,255" fill="none" stroke="url(#ecgGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sBlur)"/>
+  <!-- Secondary confidence envelope -->
+  <path d="M645,360 C705,360 720,285 815,285 L1004,285" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.5"/>
+  <!-- Highlight nodes -->
+  <circle cx="466" cy="245" r="7" fill="#10f0a0" filter="url(#sBlur)"/>
+  <circle cx="645" cy="360" r="6" fill="#38bdf8" filter="url(#sBlur)"/>
+  <circle cx="815" cy="255" r="8" fill="#10f0a0" filter="url(#sBlur)"/>
+  <!-- Minimalist bar indicators on bottom right of panel -->
+  <rect x="760" y="388" width="210" height="8" rx="4" fill="#172030"/>
+  <rect x="760" y="388" width="190" height="8" rx="4" fill="#10f0a0" opacity="0.88"/>
+  <rect x="760" y="410" width="210" height="8" rx="4" fill="#172030"/>
+  <rect x="760" y="410" width="142" height="8" rx="4" fill="#38bdf8" opacity="0.82"/>
+  <!-- Left glass diagnostic mini badge -->
+  <rect x="284" y="408" width="128" height="58" rx="10" fill="#111926" stroke="#10f0a0" stroke-opacity="0.32" stroke-width="1.2"/>
+  <circle cx="310" cy="437" r="10" fill="#10f0a0" fill-opacity="0.18" stroke="#10f0a0" stroke-width="1.6"/>
+  <rect x="332" y="429" width="60" height="6" rx="3" fill="#ffffff" opacity="0.35"/>
+  <rect x="332" y="442" width="40" height="5" rx="2.5" fill="#10f0a0" opacity="0.7"/>
+</svg>
