@@ -1614,6 +1614,7 @@
      ------------------------------------------------------------------------ */
   const CONTACT_EMAIL = "siddheshmange4@gmail.com";
   const CONTACT_PHONE = "919137863373";
+  const WEB3FORMS_ACCESS_KEY = ""; // Optional: paste free key from https://web3forms.com/ for 99.99% instant delivery
   const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
   const contactForm = document.getElementById("contactForm");
   const cfSubmitBtn = document.getElementById("cfSubmitBtn");
@@ -1733,27 +1734,43 @@
       sentAt = new Date().toISOString();
     }
 
+    const controller = new AbortController();
+    const timerId = setTimeout(() => controller.abort(), 12000);
     try {
-      const res = await fetch(FORMSUBMIT_URL, {
+      const useWeb3 = Boolean(WEB3FORMS_ACCESS_KEY.trim());
+      const endpoint = useWeb3 ? "https://api.web3forms.com/submit" : FORMSUBMIT_URL;
+      const payload = useWeb3
+        ? {
+            access_key: WEB3FORMS_ACCESS_KEY.trim(),
+            name: p.name,
+            email: p.email,
+            replyto: p.email,
+            subject: `[Portfolio] ${p.topic} — from ${p.name} (${p.email})`,
+            from_name: `${p.name} (Portfolio)`,
+            message: `Sender Name: ${p.name}\nSender Email ID: ${p.email}\nTopic: ${p.topic}\nSent At: ${sentAt}\nSource: ${SITE_URL}\n\n${p.message}`
+          }
+        : {
+            name: p.name,
+            email: p.email,
+            "Sender Email ID": p.email,
+            topic: p.topic,
+            message: p.message,
+            "Sent At (IST)": sentAt,
+            Source: SITE_URL,
+            _replyto: p.email,
+            _subject: `[Portfolio] ${p.topic} — from ${p.name} (${p.email})`,
+            _template: "table",
+            _captcha: "false",
+            _honey: ""
+          };
+      const res = await fetch(endpoint, {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify({
-          name: p.name,
-          email: p.email,
-          "Sender Email ID": p.email,
-          topic: p.topic,
-          message: p.message,
-          "Sent At (IST)": sentAt,
-          Source: SITE_URL,
-          _replyto: p.email,
-          _subject: `[Portfolio] ${p.topic} — from ${p.name} (${p.email})`,
-          _template: "table",
-          _captcha: "false",
-          _honey: ""
-        })
+        body: JSON.stringify(payload)
       });
       const data = await res.json().catch(() => ({}));
       const msg = String(data.message || "").toLowerCase();
@@ -1779,10 +1796,11 @@
       } else {
         throw new Error(data.message || `HTTP ${res.status}`);
       }
-    } catch {
+    } catch (err) {
+      const timedOut = err && err.name === "AbortError";
       setFormStatus(
         "error",
-        `<strong>Direct delivery couldn't finish right now.</strong> Send your exact message (with your email ID included) in one click:` +
+        `<strong>${timedOut ? "Email relay timed out." : "Direct delivery couldn't finish right now."}</strong> Send your exact message (with your email ID included) in one click:` +
           `<div class="form-status-actions">` +
           `<a class="btn btn-xs btn-primary" href="${esc(buildMailtoUrl(p))}">Open Email App</a>` +
           `<a class="btn btn-xs btn-whatsapp" href="${esc(buildWhatsAppUrl(p))}" target="_blank" rel="noopener noreferrer">Send on WhatsApp ↗</a>` +
@@ -1790,6 +1808,7 @@
       );
       showToast("Use Email App or WhatsApp fallback below");
     } finally {
+      clearTimeout(timerId);
       cfSubmitBtn.disabled = false;
       cfSubmitText.textContent = origText;
     }
