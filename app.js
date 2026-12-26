@@ -41,6 +41,44 @@
     document.querySelectorAll("[data-proj-pane]").forEach((p) => p.classList.toggle("active", p.dataset.projPane === subKey));
   }
 
+  const SLIDE_NAMES = {
+    home: "Home",
+    projects: "Projects",
+    playground: "ML Playground",
+    skills: "Skills",
+    academic: "Academic",
+    github: "GitHub",
+    contact: "Contact"
+  };
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  function stepSlide(delta) {
+    const idx = VALID_PAGES.indexOf(currentPage);
+    const nextIdx = (idx + delta + VALID_PAGES.length) % VALID_PAGES.length;
+    navigateTo(VALID_PAGES[nextIdx], true);
+  }
+
+  function openSlidesDrawer() {
+    const d = document.getElementById("slidesDrawer");
+    const t = document.getElementById("slidesToggle");
+    if (!d) return;
+    d.classList.add("open");
+    d.setAttribute("aria-hidden", "false");
+    if (t) t.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeSlidesDrawer() {
+    const d = document.getElementById("slidesDrawer");
+    const t = document.getElementById("slidesToggle");
+    if (!d) return;
+    d.classList.remove("open");
+    d.setAttribute("aria-hidden", "true");
+    if (t) t.setAttribute("aria-expanded", "false");
+    if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
+  }
+
   function navigateTo(target, updateHash = true) {
     let page = target;
     let subtab = null;
@@ -50,16 +88,28 @@
       subtab = parts[1];
     }
     if (!VALID_PAGES.includes(page)) page = "home";
+    const prevIdx = VALID_PAGES.indexOf(currentPage);
+    const nextIdx = VALID_PAGES.indexOf(page);
+    const dirClass = nextIdx > prevIdx ? "dir-next" : nextIdx < prevIdx ? "dir-prev" : "";
     currentPage = page;
 
     document.querySelectorAll(".page-view").forEach((view) => {
-      view.classList.toggle("active", view.dataset.page === page);
-    });
-    document.querySelectorAll("[data-route]").forEach((link) => {
-      if (link.closest("#navLinks") || link.closest("#floatingDock")) {
-        link.classList.toggle("active", link.dataset.route === page);
+      const isTarget = view.dataset.page === page;
+      view.classList.remove("dir-next", "dir-prev");
+      view.classList.toggle("active", isTarget);
+      if (isTarget && dirClass) {
+        void view.offsetWidth;
+        view.classList.add(dirClass);
       }
     });
+    document.querySelectorAll("#slidesList .slide-item").forEach((item) => {
+      item.classList.toggle("active", item.dataset.route === page);
+    });
+    const counter = document.getElementById("slideCounter");
+    if (counter) counter.textContent = `${pad2(nextIdx + 1)} / ${pad2(VALID_PAGES.length)}`;
+    const drawerSub = document.getElementById("slidesDrawerSub");
+    if (drawerSub) drawerSub.textContent = `Slide ${pad2(nextIdx + 1)} of ${pad2(VALID_PAGES.length)} • ${SLIDE_NAMES[page]}`;
+
     if (subtab && page === "projects") activateProjSubtab(subtab);
     document.title = PAGE_TITLES[page] || PAGE_TITLES.home;
     if (updateHash) {
@@ -68,7 +118,7 @@
     }
     if (page === "home") setTimeout(() => window.dispatchEvent(new Event("resize")), 20);
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
-    closeDrawer();
+    closeSlidesDrawer();
   }
 
   document.querySelectorAll("[data-proj-tab]").forEach((btn) => {
@@ -1421,7 +1471,6 @@
     setTimeout(() => cmdInput.focus(), 40);
   }
   document.getElementById("cmdBtn").addEventListener("click", () => openCmd(""));
-  document.getElementById("dockCmdBtn").addEventListener("click", () => openCmd(""));
   const heroLiveBtn = document.getElementById("heroLiveBtn");
   if (heroLiveBtn) heroLiveBtn.addEventListener("click", () => openCmd("LIVE APP"));
   document.getElementById("cmdClose").addEventListener("click", () => closeModal(cmdModal));
@@ -1443,11 +1492,15 @@
     }
     if (e.key === "Escape") {
       [lightboxModal, cmdModal, projectModal].forEach((m) => { if (m.classList.contains("open")) closeModal(m); });
-      closeDrawer();
+      closeSlidesDrawer();
     }
+    const inEditable = e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName);
     if (projectModal.classList.contains("open") && currentModalIdx >= 0) {
       if (e.key === "ArrowRight") openProjectModal(FLAGSHIP_PROJECTS[(currentModalIdx + 1) % FLAGSHIP_PROJECTS.length].id);
       if (e.key === "ArrowLeft") openProjectModal(FLAGSHIP_PROJECTS[(currentModalIdx - 1 + FLAGSHIP_PROJECTS.length) % FLAGSHIP_PROJECTS.length].id);
+    } else if (!inEditable && !document.querySelector(".modal-backdrop.open")) {
+      if (e.key === "ArrowRight") stepSlide(1);
+      if (e.key === "ArrowLeft") stepSlide(-1);
     }
   });
 
@@ -1504,13 +1557,20 @@
   });
 
   /* ------------------------------------------------------------------------
-     16. DRAWER, PROGRESS BAR, BACK-TO-TOP, INITIAL ROUTE & COUNTERS
+     16. TOP-RIGHT SLIDES DRAWER, STEPPERS, PROGRESS BAR & INITIAL ROUTE
      ------------------------------------------------------------------------ */
-  const drawer = document.getElementById("mobileDrawer");
-  function closeDrawer() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); }
-  document.getElementById("menuToggle").addEventListener("click", () => { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); });
-  document.getElementById("drawerClose").addEventListener("click", closeDrawer);
-  drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+  const slidesDrawer = document.getElementById("slidesDrawer");
+  document.getElementById("slidesToggle").addEventListener("click", () => {
+    if (slidesDrawer.classList.contains("open")) closeSlidesDrawer();
+    else openSlidesDrawer();
+  });
+  document.getElementById("slidesClose").addEventListener("click", closeSlidesDrawer);
+  slidesDrawer.addEventListener("click", (e) => { if (e.target === slidesDrawer) closeSlidesDrawer(); });
+
+  document.getElementById("prevSlideBtn").addEventListener("click", () => stepSlide(-1));
+  document.getElementById("nextSlideBtn").addEventListener("click", () => stepSlide(1));
+  document.getElementById("drawerPrevBtn").addEventListener("click", () => stepSlide(-1));
+  document.getElementById("drawerNextBtn").addEventListener("click", () => stepSlide(1));
 
   const progressBar = document.getElementById("scrollProgress");
   const backToTop = document.getElementById("backToTop");
