@@ -12,6 +12,80 @@
   const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
   /* ------------------------------------------------------------------------
+     0. MULTI-PAGE HASH ROUTER (Zero-Reload · Back/Forward · Shareable URLs)
+     ------------------------------------------------------------------------ */
+  const VALID_PAGES = ["home", "projects", "playground", "skills", "academic", "github", "contact"];
+  const PAGE_TITLES = {
+    home: "Siddhesh Mange — Data Science, ML & AI Engineer Portfolio",
+    projects: "Projects & Resume Lab — Siddhesh Mange",
+    playground: "Interactive ML Playground — Siddhesh Mange",
+    skills: "Skills & ML Workflow — Siddhesh Mange",
+    academic: "Academic & Credentials — Siddhesh Mange",
+    github: "Live GitHub Explorer — Siddhesh Mange",
+    contact: "Contact — Siddhesh Mange"
+  };
+  let currentPage = "home";
+
+  function parseRouteFromHash() {
+    const raw = (window.location.hash || "").replace(/^#\/?/, "").split("?")[0].trim().toLowerCase();
+    if (!raw || raw === "top") return "home";
+    if (raw === "flagship") return "projects:flagship";
+    if (raw === "resume-lab") return "projects:resume-lab";
+    if (raw === "screenshots" || raw === "highlights") return "projects:screenshots";
+    if (raw === "background" || raw === "education") return "academic";
+    return VALID_PAGES.includes(raw) ? raw : "home";
+  }
+
+  function activateProjSubtab(subKey) {
+    document.querySelectorAll("[data-proj-tab]").forEach((b) => b.classList.toggle("active", b.dataset.projTab === subKey));
+    document.querySelectorAll("[data-proj-pane]").forEach((p) => p.classList.toggle("active", p.dataset.projPane === subKey));
+  }
+
+  function navigateTo(target, updateHash = true) {
+    let page = target;
+    let subtab = null;
+    if (target.includes(":")) {
+      const parts = target.split(":");
+      page = parts[0];
+      subtab = parts[1];
+    }
+    if (!VALID_PAGES.includes(page)) page = "home";
+    currentPage = page;
+
+    document.querySelectorAll(".page-view").forEach((view) => {
+      view.classList.toggle("active", view.dataset.page === page);
+    });
+    document.querySelectorAll("[data-route]").forEach((link) => {
+      if (link.closest("#navLinks") || link.closest("#floatingDock")) {
+        link.classList.toggle("active", link.dataset.route === page);
+      }
+    });
+    if (subtab && page === "projects") activateProjSubtab(subtab);
+    document.title = PAGE_TITLES[page] || PAGE_TITLES.home;
+    if (updateHash) {
+      const nextHash = subtab && subtab !== "flagship" ? `#/${subtab}` : `#/${page}`;
+      if (window.location.hash !== nextHash) window.location.hash = nextHash;
+    }
+    if (page === "home") setTimeout(() => window.dispatchEvent(new Event("resize")), 20);
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    closeDrawer();
+  }
+
+  document.querySelectorAll("[data-proj-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => activateProjSubtab(btn.dataset.projTab));
+  });
+
+  document.addEventListener("click", (e) => {
+    const routeEl = e.target.closest("[data-route]");
+    if (routeEl && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      e.preventDefault();
+      navigateTo(routeEl.dataset.route, true);
+    }
+  });
+
+  window.addEventListener("hashchange", () => navigateTo(parseRouteFromHash(), false));
+
+  /* ------------------------------------------------------------------------
      1. VERIFIED FLAGSHIP PROJECTS (3 Resume + 3 Fetched from GitHub)
      ------------------------------------------------------------------------ */
   const FLAGSHIP_PROJECTS = [
@@ -555,35 +629,26 @@
   }
 
   function runTermCmd(raw) {
-    const cmd = raw.trim().toLowerCase();
+    const cmd = raw.trim().toLowerCase().replace(/^cd\s+/, "");
     if (!cmd) return;
     appendTerm(`$ ${raw.trim()}`, "cmd");
     if (cmd === "clear") { termOutput.innerHTML = ""; return; }
     if (cmd === "help") {
-      appendTerm("Available: whoami, projects, metrics, skills, live, playground, resume, github, contact, theme, clear", "info");
+      appendTerm("Pages: home, projects, playground, skills, academic, github, contact", "info");
+      appendTerm("Other: whoami, metrics, live, resume, theme, clear", "info");
     } else if (cmd === "whoami") {
       appendTerm("Siddhesh Mange | Final-year B.Sc. DS & AI (CGPA 9.36/10) | Mumbai, India");
-    } else if (cmd === "projects") {
-      appendTerm("Resume (3): EV Battery (96.52%), Stroke Health (90.7% recall), Next-Word LSTM");
-      appendTerm("GitHub (3): LangGraph RAG Chatbot, AeroPredict AI (150K), FastAPI & Pydantic v2");
+    } else if (VALID_PAGES.includes(cmd)) {
+      appendTerm(`Navigating to #/${cmd}...`, "info");
+      navigateTo(cmd);
     } else if (cmd === "metrics") {
       appendTerm("CGPA: 9.36/10 | EV Acc: 96.52% (0.9885 AUC) | AeroPredict Temporal AUC: 0.8669 | Stroke Recall: 90.7%");
-    } else if (cmd === "skills") {
-      appendTerm("Python, SQL, R | XGBoost, LightGBM, Optuna, SHAP, TF/Keras | LangGraph, FAISS, Gemini | FastAPI, Streamlit, Docker, Power BI");
     } else if (cmd === "live") {
       appendTerm("Opening Live Apps command launcher...", "info");
       openCmd("LIVE APP");
-    } else if (cmd === "playground") {
-      appendTerm("Scrolling to Interactive ML Playground...", "info");
-      document.getElementById("playground").scrollIntoView({ behavior: "smooth" });
     } else if (cmd === "resume") {
       appendTerm("Opening Enhanced 1-Page ATS Resume...", "info");
       window.open("resume-enhanced.html", "_blank", "noopener");
-    } else if (cmd === "github") {
-      appendTerm("github.com/Siddhesh45687 (live-synced below)", "info");
-      document.getElementById("github").scrollIntoView({ behavior: "smooth" });
-    } else if (cmd === "contact") {
-      appendTerm("siddheshmange4@gmail.com | +91 9137863373 | linkedin.com/in/siddheshmange");
     } else if (cmd === "theme") {
       themeToggle.click();
       appendTerm(`Theme switched to ${root.getAttribute("data-theme")}.`, "info");
@@ -923,6 +988,30 @@
       renderSkills();
     });
   });
+  function syncSkillBanner() {
+    const banner = document.getElementById("activeSkillBanner");
+    const txt = document.getElementById("activeSkillText");
+    if (!banner || !txt) return;
+    if (activeSkillName) {
+      const obj = SKILLS.find((s) => s.name === activeSkillName);
+      const count = obj ? obj.projects.length : 0;
+      txt.textContent = `Filter: ${activeSkillName} (${count} match${count === 1 ? "" : "es"})`;
+      banner.style.display = "inline-flex";
+    } else {
+      banner.style.display = "none";
+    }
+  }
+
+  function clearSkillFilter() {
+    activeSkillName = null;
+    document.getElementById("clearSkillBtn").style.display = "none";
+    document.getElementById("skillHint").querySelector("span").textContent =
+      "Tip: Clicking a skill with a count jumps directly to matching projects on the Projects page.";
+    syncSkillBanner();
+    renderSkills();
+    renderProjects();
+  }
+
   document.getElementById("skillsCloud").addEventListener("click", (e) => {
     const pill = e.target.closest("[data-skill]");
     if (!pill) return;
@@ -932,28 +1021,27 @@
     activeProjectFilter = "all";
     document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
     renderProjects();
+    syncSkillBanner();
     const hint = document.getElementById("skillHint");
     const clearBtn = document.getElementById("clearSkillBtn");
     if (activeSkillName) {
       const obj = SKILLS.find((s) => s.name === activeSkillName);
       const count = obj ? obj.projects.length : 0;
       hint.querySelector("span").innerHTML = count
-        ? `Highlighting <strong>${count}</strong> flagship project${count > 1 ? "s" : ""} using <strong>${esc(activeSkillName)}</strong>.`
-        : `<strong>${esc(activeSkillName)}</strong> is in your core toolkit (explore matching repos below).`;
+        ? `Showing <strong>${count}</strong> project${count > 1 ? "s" : ""} using <strong>${esc(activeSkillName)}</strong>.`
+        : `<strong>${esc(activeSkillName)}</strong> is in your core toolkit (explore GitHub repos).`;
       clearBtn.style.display = "inline-flex";
-      if (count) document.getElementById("projects").scrollIntoView({ behavior: "smooth", block: "start" });
+      if (count) {
+        showToast(`Filtered Projects by ${activeSkillName}`);
+        navigateTo("projects:flagship");
+      }
     } else {
-      hint.querySelector("span").textContent = "Tip: Click a skill to cross-highlight matching flagship projects above.";
-      clearBtn.style.display = "none";
+      clearSkillFilter();
     }
   });
-  document.getElementById("clearSkillBtn").addEventListener("click", () => {
-    activeSkillName = null;
-    document.getElementById("clearSkillBtn").style.display = "none";
-    document.getElementById("skillHint").querySelector("span").textContent = "Tip: Click a skill to cross-highlight matching flagship projects above.";
-    renderSkills();
-    renderProjects();
-  });
+  document.getElementById("clearSkillBtn").addEventListener("click", clearSkillFilter);
+  const clearTop = document.getElementById("clearSkillTopBtn");
+  if (clearTop) clearTop.addEventListener("click", clearSkillFilter);
   renderSkills();
 
   /* ------------------------------------------------------------------------
@@ -1293,12 +1381,20 @@
   const cmdResults = document.getElementById("cmdResults");
 
   const CMD_ITEMS = [
+    { label: "Page: Home", cat: "PAGE", action: () => navigateTo("home") },
+    { label: "Page: Projects (Flagship Case Studies)", cat: "PAGE", action: () => navigateTo("projects:flagship") },
+    { label: "Page: Projects → Resume Lab (+3 GitHub)", cat: "PAGE", action: () => navigateTo("projects:resume-lab") },
+    { label: "Page: Projects → Real Screenshots", cat: "PAGE", action: () => navigateTo("projects:screenshots") },
+    { label: "Page: Interactive ML Playground", cat: "PAGE", action: () => navigateTo("playground") },
+    { label: "Page: Skills & ML Workflow", cat: "PAGE", action: () => navigateTo("skills") },
+    { label: "Page: Academic & Certifications", cat: "PAGE", action: () => navigateTo("academic") },
+    { label: "Page: Live GitHub Explorer", cat: "PAGE", action: () => navigateTo("github") },
+    { label: "Page: Contact & vCard", cat: "PAGE", action: () => navigateTo("contact") },
     { label: "Live App: LangGraph Voice & RAG Chatbot", cat: "LIVE APP", action: () => window.open("https://langgraph-ai-chatbot-siddhesh.streamlit.app/", "_blank", "noopener") },
     { label: "Live App: EV Battery Failure Predictor", cat: "LIVE APP", action: () => window.open("https://ev-battery-failure-predictor.streamlit.app/", "_blank", "noopener") },
     { label: "Live Dashboard: EV Battery Analytics (Pages)", cat: "LIVE APP", action: () => window.open("https://siddhesh45687.github.io/EV_Battery_Failure_Prediction/", "_blank", "noopener") },
     { label: "Live App: Stroke Health Risk Predictor", cat: "LIVE APP", action: () => window.open("https://stroke-risk-prediction-fpaah3sljgcot99nxuy9wm.streamlit.app/", "_blank", "noopener") },
-    { label: "Open Interactive Hero Terminal", cat: "ACTION", action: () => { window.scrollTo({ top: 0, behavior: "smooth" }); activateHeroTab("terminal"); } },
-    { label: "Open ML Engineering Playground", cat: "NAV", action: () => document.getElementById("playground").scrollIntoView({ behavior: "smooth" }) },
+    { label: "Open Interactive Hero Terminal", cat: "ACTION", action: () => { navigateTo("home"); activateHeroTab("terminal"); } },
     { label: "Open Enhanced Resume (+3 GitHub Projects)", cat: "RESUME", action: () => window.open("resume-enhanced.html", "_blank", "noopener") },
     { label: "Open Original Resume (Clickable Links)", cat: "RESUME", action: () => window.open("resume.html", "_blank", "noopener") },
     ...FLAGSHIP_PROJECTS.map((p) => ({ label: `Case Study: ${p.title}`, cat: "PROJECT", action: () => openProjectModal(p.id) })),
@@ -1306,9 +1402,7 @@
     { label: "Copy Portfolio URL", cat: "ACTION", action: () => copyText(SITE_URL, "Portfolio URL") },
     { label: "Copy Email (siddheshmange4@gmail.com)", cat: "ACTION", action: () => copyText("siddheshmange4@gmail.com", "Email") },
     { label: "Copy Phone (+91 9137863373)", cat: "ACTION", action: () => copyText("+91 9137863373", "Phone number") },
-    { label: "Toggle Light / Dark Theme", cat: "PREF", action: () => themeToggle.click() },
-    { label: "Jump to GitHub Explorer", cat: "NAV", action: () => document.getElementById("github").scrollIntoView({ behavior: "smooth" }) },
-    { label: "Jump to Contact", cat: "NAV", action: () => document.getElementById("contact").scrollIntoView({ behavior: "smooth" }) }
+    { label: "Toggle Light / Dark Theme", cat: "PREF", action: () => themeToggle.click() }
   ];
 
   function renderCmd(query = "") {
@@ -1328,7 +1422,8 @@
   }
   document.getElementById("cmdBtn").addEventListener("click", () => openCmd(""));
   document.getElementById("dockCmdBtn").addEventListener("click", () => openCmd(""));
-  document.getElementById("heroLiveBtn").addEventListener("click", () => openCmd("LIVE APP"));
+  const heroLiveBtn = document.getElementById("heroLiveBtn");
+  if (heroLiveBtn) heroLiveBtn.addEventListener("click", () => openCmd("LIVE APP"));
   document.getElementById("cmdClose").addEventListener("click", () => closeModal(cmdModal));
   cmdModal.addEventListener("click", (e) => { if (e.target === cmdModal) closeModal(cmdModal); });
   cmdInput.addEventListener("input", () => renderCmd(cmdInput.value));
@@ -1409,58 +1504,29 @@
   });
 
   /* ------------------------------------------------------------------------
-     16. DRAWER, SCROLL-SPY, FLOATING DOCK, REVEAL & COUNTERS
+     16. DRAWER, PROGRESS BAR, BACK-TO-TOP, INITIAL ROUTE & COUNTERS
      ------------------------------------------------------------------------ */
   const drawer = document.getElementById("mobileDrawer");
   function closeDrawer() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); }
   document.getElementById("menuToggle").addEventListener("click", () => { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); });
   document.getElementById("drawerClose").addEventListener("click", closeDrawer);
-  drawer.addEventListener("click", (e) => { if (e.target === drawer || e.target.matches(".mobile-nav-list a")) closeDrawer(); });
+  drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
 
-  const header = document.getElementById("siteHeader");
-  const dock = document.getElementById("floatingDock");
   const progressBar = document.getElementById("scrollProgress");
   const backToTop = document.getElementById("backToTop");
-  const sectionIds = ["projects", "playground", "resume-lab", "skills", "github", "contact"];
-  const sectionEls = sectionIds.map((id) => document.getElementById(id));
-  const navAnchors = Array.from(document.querySelectorAll("#navLinks a, #floatingDock a.dock-item"));
 
   window.addEventListener("scroll", () => {
     const y = window.scrollY;
-    header.classList.toggle("scrolled", y > 24);
-    backToTop.classList.toggle("show", y > 480);
-    dock.classList.toggle("show", y > 520);
+    backToTop.classList.toggle("show", y > 360);
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.width = docH > 0 ? `${Math.min(100, (y / docH) * 100)}%` : "0%";
-    let current = "top";
-    for (const sec of sectionEls) {
-      if (sec && y >= sec.offsetTop - 180) current = sec.id;
-    }
-    navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${current}`));
   }, { passive: true });
 
   backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   document.getElementById("year").textContent = String(new Date().getFullYear());
 
-  const revealEls = Array.from(document.querySelectorAll(".reveal"));
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObserver.unobserve(entry.target); }
-    });
-  }, { threshold: 0.02, rootMargin: "0px 0px 40px 0px" });
-  revealEls.forEach((el) => revealObserver.observe(el));
-
-  function revealAbove() {
-    const cutoff = window.innerHeight + 60;
-    revealEls.forEach((el) => {
-      if (!el.classList.contains("visible") && el.getBoundingClientRect().top < cutoff) {
-        el.classList.add("visible");
-        revealObserver.unobserve(el);
-      }
-    });
-  }
-  window.addEventListener("scroll", revealAbove, { passive: true });
-  setTimeout(revealAbove, 120);
+  // Boot initial route from URL hash
+  navigateTo(parseRouteFromHash(), false);
 
   const countObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
