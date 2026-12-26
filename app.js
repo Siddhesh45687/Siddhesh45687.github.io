@@ -1610,30 +1610,198 @@
   });
 
   /* ------------------------------------------------------------------------
-     15. CONTACT FORM + VCARD DOWNLOAD
+     15. CONTACT FORM (INSTANT EMAIL NOTIFY + WHATSAPP) + VCARD DOWNLOAD
      ------------------------------------------------------------------------ */
+  const CONTACT_EMAIL = "siddheshmange4@gmail.com";
+  const CONTACT_PHONE = "919137863373";
+  const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
   const contactForm = document.getElementById("contactForm");
+  const cfSubmitBtn = document.getElementById("cfSubmitBtn");
+  const cfSubmitText = document.getElementById("cfSubmitText");
+  const openMailClientBtn = document.getElementById("openMailClientBtn");
+  const formStatus = document.getElementById("formStatus");
+  const formNote = document.getElementById("formNote");
+  const msgLead = document.getElementById("msgLead");
+  let msgChannel = "email";
+
   function buildPayload() {
     return {
       name: document.getElementById("cfName").value.trim(),
       email: document.getElementById("cfEmail").value.trim(),
       topic: document.getElementById("cfTopic").value,
-      message: document.getElementById("cfMessage").value.trim()
+      message: document.getElementById("cfMessage").value.trim(),
+      honey: (document.getElementById("cfHoney") || { value: "" }).value.trim()
     };
   }
-  contactForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const { name, email, topic, message } = buildPayload();
-    if (!name || !email || !message) return showToast("Please fill in your name, email, and message");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showToast("Please enter a valid email address");
-    window.location.href = `mailto:siddheshmange4@gmail.com?subject=${encodeURIComponent(`[Portfolio] ${topic} — from ${name}`)}&body=${encodeURIComponent(`Hi Siddhesh,\n\n${message}\n\nBest,\n${name}\n${email}`)}`;
-    document.getElementById("formNote").textContent = "Email draft opened! Or click 'Copy Message' to paste manually.";
-    showToast("Launching email client with your message");
+
+  function validatePayload(p) {
+    if (!p.name || !p.email || !p.message) {
+      showToast("Please fill in your name, email ID, and message");
+      return false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) {
+      showToast("Please enter a valid email address");
+      return false;
+    }
+    return true;
+  }
+
+  function buildMailtoUrl(p) {
+    const subject = `[Portfolio] ${p.topic} — from ${p.name} (${p.email})`;
+    const body = `Hi Siddhesh,\n\n${p.message}\n\n---\nSender Name: ${p.name}\nSender Email: ${p.email}\nTopic: ${p.topic}\nSent from: ${SITE_URL}`;
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function buildWhatsAppUrl(p) {
+    const text = `Hi Siddhesh,\n\n*Topic:* ${p.topic}\n*From:* ${p.name}\n*Email:* ${p.email}\n\n${p.message}\n\n_(Sent via ${SITE_URL})_`;
+    return `https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent(text)}`;
+  }
+
+  function setFormStatus(type, html) {
+    formStatus.className = `form-status ${type}`;
+    formStatus.innerHTML = html;
+    formStatus.hidden = false;
+  }
+
+  function setMsgChannel(ch) {
+    msgChannel = ch === "whatsapp" ? "whatsapp" : "email";
+    document.querySelectorAll("#msgChannelTabs .channel-tab").forEach((b) => {
+      const act = b.dataset.channel === msgChannel;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-selected", String(act));
+    });
+    if (msgChannel === "whatsapp") {
+      cfSubmitBtn.classList.remove("btn-primary");
+      cfSubmitBtn.classList.add("btn-whatsapp");
+      cfSubmitText.textContent = "Send on WhatsApp ↗";
+      openMailClientBtn.style.display = "none";
+      msgLead.innerHTML = "Opens a pre-filled <strong>WhatsApp</strong> chat with Siddhesh including your <strong>name &amp; email ID</strong> right inside the message.";
+      formNote.innerHTML = "WhatsApp sends directly to <strong>+91 9137863373</strong> with your email ID so Siddhesh knows who messaged him.";
+    } else {
+      cfSubmitBtn.classList.remove("btn-whatsapp");
+      cfSubmitBtn.classList.add("btn-primary");
+      cfSubmitText.textContent = "Send & Notify Siddhesh";
+      openMailClientBtn.style.display = "";
+      msgLead.innerHTML = "Sends directly to Siddhesh's inbox with your <strong>name &amp; email ID</strong> so he gets notified and can reply straight to you — or switch to <strong>WhatsApp</strong>.";
+      formNote.innerHTML = `Instant notification emails go directly to <strong>${CONTACT_EMAIL}</strong> with your email ID attached as Reply-To.`;
+    }
+    formStatus.hidden = true;
+  }
+
+  document.querySelectorAll("#msgChannelTabs .channel-tab").forEach((btn) => {
+    btn.addEventListener("click", () => setMsgChannel(btn.dataset.channel));
   });
+
+  openMailClientBtn.addEventListener("click", () => {
+    const p = buildPayload();
+    if (!validatePayload(p)) return;
+    window.location.href = buildMailtoUrl(p);
+    showToast("Launching your email app with your details");
+  });
+
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const p = buildPayload();
+    if (p.honey) return;
+    if (!validatePayload(p)) return;
+
+    if (msgChannel === "whatsapp") {
+      const waUrl = buildWhatsAppUrl(p);
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      setFormStatus(
+        "success",
+        `<strong>WhatsApp draft opened!</strong> Click Send inside WhatsApp to notify Siddhesh immediately.` +
+          `<div class="receipt-meta">From: ${esc(p.name)} &lt;${esc(p.email)}&gt;<br>Topic: ${esc(p.topic)}</div>`
+      );
+      showToast("Opening WhatsApp with your message & email ID");
+      return;
+    }
+
+    const origText = cfSubmitText.textContent;
+    cfSubmitBtn.disabled = true;
+    cfSubmitText.textContent = "Sending...";
+    setFormStatus("", "Delivering your message &amp; email ID to Siddhesh...");
+
+    let sentAt = "";
+    try {
+      sentAt = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(new Date()) + " IST";
+    } catch {
+      sentAt = new Date().toISOString();
+    }
+
+    try {
+      const res = await fetch(FORMSUBMIT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: p.name,
+          email: p.email,
+          "Sender Email ID": p.email,
+          topic: p.topic,
+          message: p.message,
+          "Sent At (IST)": sentAt,
+          Source: SITE_URL,
+          _replyto: p.email,
+          _subject: `[Portfolio] ${p.topic} — from ${p.name} (${p.email})`,
+          _template: "table",
+          _captcha: "false",
+          _honey: ""
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      const msg = String(data.message || "").toLowerCase();
+
+      if (res.ok && (data.success === "true" || data.success === true)) {
+        setFormStatus(
+          "success",
+          `<strong>Message sent &amp; notification delivered!</strong> Siddhesh received your message at <strong>${CONTACT_EMAIL}</strong> and can reply directly to <strong>${esc(p.email)}</strong>.` +
+            `<div class="receipt-meta">From: ${esc(p.name)} &lt;${esc(p.email)}&gt;<br>Topic: ${esc(p.topic)}<br>Time: ${esc(sentAt)}</div>`
+        );
+        contactForm.reset();
+        showToast("Message delivered to Siddhesh's inbox!");
+      } else if (msg.includes("activat") || msg.includes("confirm")) {
+        setFormStatus(
+          "warning",
+          `<strong>One-time activation pending:</strong> FormSubmit sent an activation link to <strong>${CONTACT_EMAIL}</strong>. Once Siddhesh clicks it, all future messages arrive automatically. Meanwhile, send instantly below:` +
+            `<div class="form-status-actions">` +
+            `<a class="btn btn-xs btn-primary" href="${esc(buildMailtoUrl(p))}">Open Email App</a>` +
+            `<a class="btn btn-xs btn-whatsapp" href="${esc(buildWhatsAppUrl(p))}" target="_blank" rel="noopener noreferrer">Send on WhatsApp ↗</a>` +
+            `</div>`
+        );
+        showToast("Check email for one-time FormSubmit activation");
+      } else {
+        throw new Error(data.message || `HTTP ${res.status}`);
+      }
+    } catch {
+      setFormStatus(
+        "error",
+        `<strong>Direct delivery couldn't finish right now.</strong> Send your exact message (with your email ID included) in one click:` +
+          `<div class="form-status-actions">` +
+          `<a class="btn btn-xs btn-primary" href="${esc(buildMailtoUrl(p))}">Open Email App</a>` +
+          `<a class="btn btn-xs btn-whatsapp" href="${esc(buildWhatsAppUrl(p))}" target="_blank" rel="noopener noreferrer">Send on WhatsApp ↗</a>` +
+          `</div>`
+      );
+      showToast("Use Email App or WhatsApp fallback below");
+    } finally {
+      cfSubmitBtn.disabled = false;
+      cfSubmitText.textContent = origText;
+    }
+  });
+
   document.getElementById("copyMsgBtn").addEventListener("click", () => {
-    const { name, email, topic, message } = buildPayload();
-    if (!message) return showToast("Write a short message first before copying");
-    copyText(`To: siddheshmange4@gmail.com\nSubject: ${topic} — from ${name || "Visitor"}\nFrom: ${email || "Not provided"}\n\n${message}`, "Formatted message");
+    const p = buildPayload();
+    if (!p.message) return showToast("Write a short message first before copying");
+    copyText(
+      `To: ${CONTACT_EMAIL} (or WhatsApp +91 9137863373)\nSubject: ${p.topic} — from ${p.name || "Visitor"}\nFrom Email: ${p.email || "Not provided"}\n\n${p.message}`,
+      "Formatted message"
+    );
   });
 
   document.getElementById("downloadVcardBtn").addEventListener("click", () => {
